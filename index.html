@@ -38,7 +38,7 @@ svg.i{width:22px;height:22px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- headers ---------- */
-.hero{position:relative;color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 84px;overflow:hidden;background:linear-gradient(150deg,#053F22,#0A6B3B 60%,#12935A) center/cover}
+.hero{position:relative;color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 98px;overflow:hidden;background:linear-gradient(150deg,#053F22,#0A6B3B 60%,#12935A) center/cover}
 .hero::after{display:none}
 .hero.ph::after{display:none}
 .hero>svg.scene{position:absolute;inset:0;width:100%;height:100%}
@@ -1625,12 +1625,16 @@ $('#viewer').addEventListener('click',()=>$('#viewer').classList.remove('open'))
 
 /* ================= boot ================= */
 (async function boot(){
-  await loadAll();await fsInit();S.hdr=(await idbGet('media','hdr'))||'';await odHandleRedirect();
-  if(odCfg().cid&&odTok()&&navigator.onLine){const at=await odToken();if(!at&&Date.now()-(+lsGet('pd_odsil')||0)>6*36e5){odLogin(true);return}if(at)OD.state='ok'}
-  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
+  await loadAll();
   const h=(location.hash||'').slice(1);if(ROUTES.includes(h))route(h);
   S.ui.label=curL();S.ui.dd=TODAY;S.loaded=true;lsSet('pd_lang',S.cfg.lang);
-  render();if(S.cfg.pin&&lsGet('pd_forgot')==='1'){lsSet('pd_forgot','');showLock('forgot');sendReset()}else showLock(S.cfg.pin?'unlock':'welcome');odSchedule(3000);if(OD.justConnected)setTimeout(()=>toast(t('OneDrive সংযুক্ত হয়েছে – সিঙ্ক শুরু হচ্ছে','OneDrive connected – syncing'),null,5000),800);
+  /* paint the lock screen first so the start-up splash disappears quickly */
+  const forgot=S.cfg.pin&&lsGet('pd_forgot')==='1';if(forgot)lsSet('pd_forgot','');showLock(forgot?'forgot':S.cfg.pin?'unlock':'welcome');if(forgot)sendReset();
+  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+  try{await fsInit()}catch(e){}S.hdr=(await idbGet('media','hdr'))||'';await odHandleRedirect();render();
+  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
+  if(odCfg().cid&&odTok()&&navigator.onLine){const at=await odToken();if(!at&&Date.now()-(+lsGet('pd_odsil')||0)>6*36e5){odLogin(true);return}if(at){OD.state='ok';render()}}
+  odSchedule(3000);if(OD.justConnected)setTimeout(()=>toast(t('OneDrive সংযুক্ত হয়েছে – সিঙ্ক শুরু হচ্ছে','OneDrive connected – syncing'),null,5000),800);
 })();
 
 /* ================= OneDrive sync (Microsoft Graph, your own app registration) ================= */
@@ -2098,6 +2102,7 @@ const HV=(()=>{const R=Math.PI/180,nr=x=>((x%360)+360)%360,sd=x=>Math.sin(x*R),c
   const QMIN=-0.014; /* Yallop class B: visible to the naked eye in good conditions */
   let CACHE=null;
   function build(la,lo){const key=la.toFixed(2)+','+lo.toFixed(2);if(CACHE&&CACHE.key===key)return CACHE;
+    try{const c=JSON.parse(localStorage.getItem('pd_hv')||'null');if(c&&c.key===key&&c.v===1&&c.months&&c.months.length){CACHE=c;return CACHE}}catch(e){}
     const starts=[];let c=conjAfter(jdOf('2023-12-01'));
     while(c&&c<jdOf('2032-12-31')){const cd0=dsOf(c+6/24);let st=null;
       for(let k=0;k<3&&!st;k++){const ev=dsOf(jdOf(cd0)+k);if(qval(ev,c,la,lo)>=QMIN)st=dsOf(jdOf(ev)+1)}
@@ -2106,7 +2111,7 @@ const HV=(()=>{const R=Math.PI/180,nr=x=>((x%360)+360)%360,sd=x=>Math.sin(x*R),c
     /* anchor: 1 Rajab 1448 = 11 Dec 2026 (matches Bangladesh) */
     let ai=0,best=1e9;starts.forEach((s,i)=>{const dd=Math.abs(jdOf(s)-jdOf('2026-12-11'));if(dd<best){best=dd;ai=i}});
     const months=starts.map((s,i)=>{const n=(1448*12+6)+(i-ai);return{s,y:Math.floor(n/12),m:((n%12)+12)%12}});
-    CACHE={key,months};return CACHE}
+    CACHE={key,months,v:1};try{localStorage.setItem('pd_hv',JSON.stringify(CACHE))}catch(e){}return CACHE}
   function parts(ds,la,lo){const T=build(la,lo).months;if(!T.length||ds<T[0].s||ds>=T[T.length-1].s)return null;
     let lo2=0,hi=T.length-1;while(lo2<hi){const m=(lo2+hi+1)>>1;if(T[m].s<=ds)lo2=m;else hi=m-1}
     const x=T[lo2];return{d:jdOf(ds)-jdOf(x.s)+1,m:x.m,y:x.y,len:jdOf(T[lo2+1].s)-jdOf(x.s)}}
