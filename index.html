@@ -491,12 +491,23 @@ const matOf=a=>a.mat||(a.start&&+a.ten?(a.tu==='d'?addDays(a.start,+a.ten):a.tu=
 const tenDays=a=>{const m=matOf(a);return a.start&&m?Math.max(1,dayDiff(m,a.start)):0};
 const payday=l=>addDays(pEnd(l),-1);
 const isSal=ln=>ln.pay==='sal'||(ln.pay==null&&ln.sal);
-function loanTotal(ln){const a=+ln.amt||0,r=(+ln.chg||0)/100,m=+ln.months||0;if(ln.k==='lent'||!r)return a;return Math.round(a*(1+(ln.ct==='yr'&&m?r*m/12:r)))}
-function loanEmi(ln){if(+ln.emi>0)return +ln.emi;const m=+ln.months||0;return m?Math.ceil(loanTotal(ln)/m):0}
+const loanRed=ln=>ln.k!=='lent'&&(ln.ct||'red')==='red';
+function amortEmi(P,ar,n){const i=ar/12;if(!n)return 0;if(!i)return P/n;return P*i/(1-Math.pow(1+i,-n))}
+function loanEmi(ln){if(+ln.emi>0)return +ln.emi;const a=+ln.amt||0,r=(+ln.chg||0)/100,m=+ln.months||0;if(!m||ln.k==='lent')return 0;
+  if(loanRed(ln))return Math.round(amortEmi(a,r,m));return Math.ceil(loanTotal(Object.assign({},ln,{emi:0}))/m)}
+function loanTotal(ln){const a=+ln.amt||0,r=(+ln.chg||0)/100,m=+ln.months||0;if(ln.k==='lent')return a;
+  if(loanRed(ln)){if(m&&(+ln.emi>0||r))return Math.round(loanEmi(ln)*m);return a}
+  if(!r)return +ln.emi>0&&m?+ln.emi*m:a;return Math.round(a*(1+(ln.ct==='yr'&&m?r*m/12:r)))}
+function effRate(ln){const P=+ln.amt||0,n=+ln.months||0,E=loanEmi(ln);if(!P||!n||!E||E*n<=P)return 0;let lo=0,hi=1;for(let k=0;k<80;k++){const m=(lo+hi)/2;amortEmi(P,m,n)<E?lo=m:hi=m}return(lo+hi)/2}
+function loanSched(ln){const P=+ln.amt||0,n=+ln.months||0,E=loanEmi(ln);if(!P||!n||!E)return[];const red=loanRed(ln),ar=red?effRate(ln):0,tot=loanTotal(ln),chgEach=red?0:(tot-P)/n;let b=P;const out=[];
+  for(let k=0;k<n;k++){const it=red?b*ar/12:chgEach,pr=k===n-1?b:Math.min(b,E-it);b=Math.max(0,b-pr);out.push({k,emi:E,it,pr,bal:b})}return out}
+function loanPaidCount(ln){const E=loanEmi(ln);if(!E)return 0;if(isSal(ln)){let c=0,l=loanFirst(ln);if(!l)return 0;for(let i=0;i<(+ln.months||600)&&payday(l)<=TODAY;l=addM(l,1),i++)c++;return c}
+  const paid=ALL().filter(x=>x.l===ln.id&&x.k==='lp').reduce((s,x)=>s+(+x.m||0),0);return Math.floor(paid/E+1e-6)}
+function principalLeft(ln){if(ln.k==='lent')return outst(ln);const sc=loanSched(ln);if(!sc.length)return outst(ln);const c=loanPaidCount(ln);return c<=0?+ln.amt||0:c>=sc.length?0:sc[c-1].bal}
 const loanFirst=ln=>ln.first||(ln.start?labelOf(ln.start):'');
 function salEmi(ln,l){ // scheduled salary deduction in month l
-  if(!isSal(ln))return 0;const emi=loanEmi(ln),f=loanFirst(ln);if(!emi||!f)return 0;const k=mBetween(f,l);if(k<0||!started(l))return 0;
-  return Math.max(0,Math.min(emi,loanTotal(ln)-k*emi))}
+  if(!isSal(ln))return 0;const emi=loanEmi(ln),f=loanFirst(ln),m=+ln.months||0;if(!emi||!f)return 0;const k=mBetween(f,l);if(k<0||!started(l))return 0;
+  if(m)return k<m?emi:0;return Math.max(0,Math.min(emi,loanTotal(ln)-k*emi))}
 function salPaid(ln){if(!isSal(ln))return 0;let s=0,l=loanFirst(ln);if(!l)return 0;for(let i=0;i<600&&payday(l)<=TODAY;l=addM(l,1),i++)s+=salEmi(ln,l);return s}
 const acctOf=id=>S.cfg.accts.find(a=>a.id===id)||{n:t('মুছে ফেলা অ্যাকাউন্ট','Removed account'),t:'other',pay:'re'};
 const loanOf=id=>S.cfg.loans.find(a=>a.id===id)||{n:t('মুছে ফেলা লোন','Removed loan'),k:'borr'};
@@ -748,7 +759,7 @@ function cards(){
     <div class="meter"><i style="width:${shp*100}%;background:#2BC77D"></i><i style="width:${nsp*100}%;background:#FF6B5E"></i></div><span class="tap">${t('সব সঞ্চয় ›','All savings ›')}</span></div>`,
    `<div class="bc loan" data-act="page" data-v="loans"><div class="k"><span>${t('দেনা ও পাওনা','Payable & receivable')}</span><button class="eye" data-act="eye" data-v="loan" aria-label="Show or hide">${svg(sw.loan?'eye':'eyeoff')}</button></div>
     <div class="rcv"><div><small>${t('পাওনা (RECEIVABLE)','RECEIVABLE')}</small><div class="big" style="color:#9BF5C4">${sw.loan?tk(T.recv):'৳ ••••'}</div></div><div><small>${t('দেনা (PAYABLE)','PAYABLE')}</small><div class="mid" style="color:#FFC2BB">${sw.loan?tk(T.owe):'৳ ••••'}</div></div></div>
-    <div class="s" style="margin-top:6px">${dg(c.loans.filter(x=>outst(x)>0).length)} ${t('টি চলমান হিসাব','open accounts')}</div><span class="tap">${t('যোগ করুন / দেখুন ›','Add / view ›')}</span></div>`];
+    <div class="s" style="margin-top:6px">${dg(c.loans.filter(x=>outst(x)>0).length)} ${t('টি চলমান হিসাব','open accounts')}${sw.loan&&c.loans.some(l=>l.k!=='lent'&&loanSched(l).length&&outst(l)>0)?' · '+t('দেনার বাকি মূল ','principal owed ')+tk(c.loans.filter(l=>l.k!=='lent').reduce((s,l)=>s+principalLeft(l),0)):''}</div><span class="tap">${t('যোগ করুন / দেখুন ›','Add / view ›')}</span></div>`];
 }
 function vHome(){
   const c=S.cfg,l=curL(),a=A(l),rem=reminders();
@@ -840,7 +851,7 @@ function vLoans(){
    <button class="btn s gh" style="margin-top:12px" data-act="newloan">${svg('plus')} ${t('আগের চলমান হিসাব যোগ করুন','Add an existing balance')}</button></div>
    <div class="tabs">${[['all',t('সব','All')],['lent',t('পাওনা','Receivable')],['borr',t('দেনা','Payable')],['office',t('অফিস/ব্যাংক লোন','Office/bank')]].map(x=>`<button class="${lt===x[0]?'on':''}" data-act="ltab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   let any=false;
-  grp.forEach(g=>{const ls=c.loans.filter(x=>x.k===g[0]);if(!ls.length)return;any=true;h+=`<div class="card"><h3>${tr(g[1])}</h3>${ls.map(ln=>{const o=outst(ln),base=Math.max(o,loanTotal(ln),1),p=1-o/base,em=loanEmi(ln),left=em?Math.ceil(o/em):0;return `<div class="row btn-row" data-act="loan" data-id="${ln.id}"><div class="ico">${esc((ln.n||'?').charAt(0))}</div><div class="grow"><div class="t1">${esc(ln.n)}</div><div class="t2">${em?t('মাসিক কিস্তি ','EMI ')+tk(em)+(isSal(ln)?' · '+t('বেতন থেকে কাটে','from salary'):ln.due?' · '+dg(ln.due)+t(' তারিখ',''):'')+(o>0?' · '+dg(left)+t(' কিস্তি বাকি',' left'):''):''}${loanTotal(ln)!==(+ln.amt||0)?' · '+t('মোট পরিশোধ ','total ')+tk(loanTotal(ln)):''}${ln.dueDate?' · '+t('ফেরতের তারিখ ','due ')+dS(ln.dueDate):''}${ln.note?' · '+esc(ln.note):''}</div><div class="hbar"><i style="width:${Math.round(p*100)}%;background:var(--g3)"></i></div></div><div class="amt ${g[0]==='lent'?'pos':'neg'}" style="font-size:18px">${o>0?num(o):t('শোধ ✓','Settled ✓')}</div></div>`}).join('')}</div>`});
+  grp.forEach(g=>{const ls=c.loans.filter(x=>x.k===g[0]);if(!ls.length)return;any=true;h+=`<div class="card"><h3>${tr(g[1])}</h3>${ls.map(ln=>{const o=outst(ln),base=Math.max(o,loanTotal(ln),1),p=1-o/base,em=loanEmi(ln),left=em?Math.ceil(o/em):0;return `<div class="row btn-row" data-act="loan" data-id="${ln.id}"><div class="ico">${esc((ln.n||'?').charAt(0))}</div><div class="grow"><div class="t1">${esc(ln.n)}</div><div class="t2">${em?t('মাসিক কিস্তি ','EMI ')+tk(em)+(isSal(ln)?' · '+t('বেতন থেকে কাটে','from salary'):ln.due?' · '+dg(ln.due)+t(' তারিখ',''):'')+(o>0?' · '+dg(left)+t(' কিস্তি বাকি',' left'):''):''}${loanTotal(ln)!==(+ln.amt||0)&&o>0?' · '+t('বাকি মূল ','principal left ')+tk(principalLeft(ln)):''}${ln.dueDate?' · '+t('ফেরতের তারিখ ','due ')+dS(ln.dueDate):''}${ln.note?' · '+esc(ln.note):''}</div><div class="hbar"><i style="width:${Math.round(p*100)}%;background:var(--g3)"></i></div></div><div class="amt ${g[0]==='lent'?'pos':'neg'}" style="font-size:18px">${o>0?num(o):t('শোধ ✓','Settled ✓')}</div></div>`}).join('')}</div>`});
   if(!any)h+=`<div class="empty">${t('কোনো হিসাব নেই। উপরের বাটন দিয়ে যোগ করুন।','Nothing recorded. Add one with the buttons above.')}</div>`;
   return h+`<div class="note">${t('ঋণ লিখে রাখা কুরআনের নির্দেশ (সূরা বাকারা ২:২৮২)।','The Qur’an asks us to write debts down (2:282).')}</div></div>`;
 }
@@ -983,7 +994,7 @@ function vMore(){
    ${odHttps()?'':`<div class="note">${t('এখন ফাইলটি সরাসরি খোলা আছে। OneDrive সিঙ্ক, আঙুলের ছাপ আর মাইক পুরোপুরি চালাতে অ্যাপটি GitHub Pages ঠিকানা থেকে ইনস্টল করুন (গাইড দেখুন)।','The file is open directly. Install the app from its GitHub Pages address for OneDrive sync, fingerprint and mic (see the guide).')}</div>`}
    <div class="sect">${t('হাতে ব্যাকআপ (ফাইল)','Manual backup (file)')}</div>
    <div class="btns"><button class="btn s gh" data-act="backup">${svg('share')} ${t('ব্যাকআপ ফাইল','Backup file')}</button><label class="btn s gh" style="cursor:pointer">${t('ফাইল থেকে ফেরত','Restore from file')}<input type="file" id="restore" accept=".json,application/json" class="hidden"></label><button class="btn s gh" data-act="csv">${t('সব লেনদেন (CSV)','All transactions (CSV)')}</button></div>
-   <div class="btns"><span class="t2" style="align-self:center">Pocket Diary · ${t('সংস্করণ','version')} 3.0</span><button class="btn s dg" data-act="wipe">${t('সব মুছে নতুন শুরু','Erase everything')}</button></div></div></div>`;
+   <div class="btns"><span class="t2" style="align-self:center">Pocket Diary · ${t('সংস্করণ','version')} 3.1</span><button class="btn s dg" data-act="wipe">${t('সব মুছে নতুন শুরু','Erase everything')}</button></div></div></div>`;
 }
 
 const payStat=s=>`<div><small>${t('গ্রোস','Gross')}</small><b style="font-size:16px">${num(s.gross)}</b></div><div><small>${t('PF কর্তন','PF deducted')}</small><b style="font-size:16px">${num(s.pfd)}</b></div><div class="on"><small>${t('নেট পে','Net pay')}</small><b style="font-size:16px">${num(s.net)}</b></div>`;
@@ -1276,18 +1287,19 @@ function openForm(kind,id,preset){
      ${fld('zk',t('যাকাতের হিসাবে ধরুন','Include in zakat'),'ck',o.zk!==false)}
      ${id?fld('closed',t('বন্ধ/মেয়াদ শেষ – আর হিসাবে ধরবে না','Closed – stop counting it'),'ck',o.closed):''}
      ${hist.length?`<div class="sect">${t('সাম্প্রতিক লেনদেন','Recent activity')}</div>${hist.map(txRow).join('')}`:''}`}
-  else if(kind==='loan'){o=Object.assign({k:preset||'office',n:'',amt:0,chg:0,ct:'flat',months:0,emi:0,pay:'self',first:'',due:0,start:TODAY,note:'',dueDate:''},c.loans.find(a=>a.id===id)||{},F&&F.draft||{});if(o.pay==null||(o.sal&&!o.pay))o.pay=o.sal?'sal':'self';title=id?o.n:t('লোন / ধারের হিসাব','Loan or debt');
+  else if(kind==='loan'){o=Object.assign({k:preset||'office',n:'',amt:0,chg:0,ct:'red',months:0,emi:0,pay:'self',first:'',due:0,start:TODAY,note:'',dueDate:''},c.loans.find(a=>a.id===id)||{},F&&F.draft||{});if(o.pay==null||(o.sal&&!o.pay))o.pay=o.sal?'sal':'self';title=id?o.n:t('লোন / ধারের হিসাব','Loan or debt');
     const hist=id?ALL().filter(x=>x.l===id).sort((p,q)=>p.d<q.d?1:-1).slice(0,10):[],lent=o.k==='lent',sal=!lent&&o.pay==='sal';
-    h=`${id?`<div class="note">${t('বাকি ','Outstanding ')}<b>${tk(outst(o))}</b>${isSal(o)?' · '+t('বেতন থেকে কাটা হয়েছে ','deducted so far ')+tk(salPaid(o)):''}</div><div class="btns">${lent?`<button class="btn s" data-act="loanq2" data-v="lc" data-id="${id}">${t('ফেরত পেলাম','Got paid back')}</button><button class="btn s gh" data-act="loanq2" data-v="lg" data-id="${id}">${t('আরও দিলাম','Lent more')}</button>`:`${sal?'':`<button class="btn s" data-act="loanq2" data-v="lp" data-id="${id}">${t('কিস্তি দিলাম','Paid an installment')}</button>`}<button class="btn s gh" data-act="loanq2" data-v="lb" data-id="${id}">${t('আরও নিলাম','Borrowed more')}</button>`}</div>`:''}
+    h=`${id?`<div class="note">${t('বাকি ','Outstanding ')}<b>${tk(outst(o))}</b>${!lent&&loanSched(o).length?' · '+t('বাকি মূল ','principal left ')+tk(principalLeft(o)):''}${isSal(o)?' · '+t('বেতন থেকে কাটা হয়েছে ','deducted so far ')+tk(salPaid(o)):''}</div><div class="btns">${lent?`<button class="btn s" data-act="loanq2" data-v="lc" data-id="${id}">${t('ফেরত পেলাম','Got paid back')}</button><button class="btn s gh" data-act="loanq2" data-v="lg" data-id="${id}">${t('আরও দিলাম','Lent more')}</button>`:`${sal?'':`<button class="btn s" data-act="loanq2" data-v="lp" data-id="${id}">${t('কিস্তি দিলাম','Paid an installment')}</button>`}<button class="btn s gh" data-act="loanq2" data-v="lb" data-id="${id}">${t('আরও নিলাম','Borrowed more')}</button>`}</div>`:''}
      <div class="fg">${fld('k',t('ধরন','Type'),'sel',o.k,Object.keys(LK).map(k=>[k,tr(LK[k])]))}${fld('n',lent?t('কাকে দিয়েছি','Lent to'):t('কোথা থেকে (অফিস/ব্যাংক/ব্যক্তি)','From (office/bank/person)'),'s',o.n)}</div>
      <div class="fg">${fld('amt',lent?t('পাওনা টাকা (৳)','Amount owed to me (Tk)'):t('লোনের মূল টাকা (৳)','Loan principal (Tk)'),'n',o.amt||'')}${fld('start',t('লোন নেওয়া/দেওয়ার তারিখ','Date taken/given'),'date',o.start)}</div>
      ${lent?`<div class="fg">${fld('dueDate',t('ফেরত পাওয়ার তারিখ (ঐচ্ছিক)','Due back by (optional)'),'date',o.dueDate)}${fld('note',t('নোট','Note'),'s',o.note)}</div>`:`
      <div class="sect">${t('সার্ভিস চার্জ ও কিস্তি','Service charge & installments')}</div>
-     <div class="fg">${fld('chg',t('সার্ভিস চার্জ / মুনাফা %','Service charge / profit %'),'n',o.chg||'','placeholder="5"')}${fld('ct',t('চার্জের ধরন','Charge basis'),'sel',o.ct,[['flat',t('পুরো লোনে একবার','Once on the whole loan')],['yr',t('বছরে (মেয়াদ অনুযায়ী)','Per year of the term')]])}${fld('months',t('কিস্তির সংখ্যা (মাস)','Number of installments (months)'),'n',o.months||'','placeholder="24"')}${fld('emi',t('মাসিক কিস্তি (খালি রাখলে নিজে হিসাব হবে)','Monthly installment (blank = auto)'),'n',o.emi||'')}</div>
+     <div class="fg">${fld('chg',t('সার্ভিস চার্জ / মুনাফা %','Service charge / profit %'),'n',o.chg||'','placeholder="5"')}${fld('ct',t('চার্জের ধরন','Charge method'),'sel',o.ct||'red',[['red',t('ক্রমহ্রাসমান ব্যালেন্স (মাসিক)','Reducing balance (monthly)')],['flat',t('পুরো লোনে একবার (ফ্ল্যাট)','Flat, once on the loan')],['yr',t('বছরে ফ্ল্যাট','Flat per year')]])}${fld('months',t('কিস্তির সংখ্যা (মাস)','Number of installments (months)'),'n',o.months||'','placeholder="24"')}${fld('emi',t('মাসিক কিস্তি – অফিস যা বলেছে (খালি রাখলে নিজে হিসাব হবে)','Monthly installment – as given by the lender (blank = auto)'),'n',o.emi||'')}</div>
      <div class="note" id="lnprev">${loanPrev(o)}</div>
      ${fld('pay',t('কিস্তি কীভাবে যায়','How the installment is paid'),'sel',o.pay,[['sal',t('অফিস বেতন থেকে কেটে রাখে','Deducted from salary by the office')],['self',t('আমি নিজে প্রতি মাসে দিই','I pay it myself each month')]])}
      <div class="fg">${sal?fld('first',t('প্রথম কিস্তি যে মাসের বেতন থেকে কাটবে','First deduction from salary of (month)'),'month',o.first||curL()):fld('due',t('প্রতি মাসের কিস্তির তারিখ','Installment day each month'),'n',o.due||'','placeholder="1–31"')}${fld('note',t('নোট','Note'),'s',o.note)}</div>
      ${sal?`<div class="note">${t('প্রতি মাসে বেতনের দিন (মাস শেষের আগের দিন, যেমন ২৫ তারিখ) কিস্তি নিজে থেকে কেটে নেট বেতন থেকে বাদ যাবে, আর বাকি দেনা কমবে। বেতনের সেটিং-এ এই কর্তন আলাদা করে দিতে হবে না।','On each salary day (e.g. the 25th) the installment is deducted automatically: net pay drops and the balance owed falls. Do not add it to the salary settings as well.')}</div>`:''}`}
+     ${id&&!lent?loanSchedHTML(o):''}
      ${hist.length?`<div class="sect">${t('লেনদেনের ইতিহাস','History')}</div>${hist.map(txRow).join('')}`:''}`}
   else{o=Object.assign({n:'',amt:0,due:0,c:(c.cats[0]||{}).id},c.bills.find(a=>a.id===id)||{});title=id?o.n:t('নতুন বিল','New bill');
     h=`<div class="fg">${fld('n',t('বিলের নাম','Bill name'),'s',o.n)}${fld('amt',t('সাধারণ পরিমাণ (৳)','Usual amount (Tk)'),'n',o.amt||'')}${fld('due',t('মাসের কত তারিখে','Due day of month'),'n',o.due||'','placeholder="1–31"')}${fld('c',t('ক্যাটাগরি','Category'),'sel',o.c,c.cats.map(x=>[x.id,x.n]))}</div>`}
@@ -1311,10 +1323,14 @@ function delForm(b){
 
 function loanRead(){const g=k=>{const el=$('#ff-'+k);return el?el.value:undefined},n=k=>{const v=calc(g(k));return isNaN(v)?0:v};const o={k:g('k'),n:(g('n')||'').trim(),amt:n('amt'),start:g('start')||''};
   if(o.k==='lent'){o.dueDate=g('dueDate')||'';o.note=(g('note')||'').trim();o.pay='self';o.chg=0;o.months=0;o.emi=0}
-  else{o.chg=n('chg');o.ct=g('ct')||'flat';o.months=n('months');o.emi=n('emi');o.pay=g('pay')||'self';o.note=(g('note')||'').trim();if(o.pay==='sal')o.first=g('first')||curL();else o.due=Math.min(31,n('due'))}
+  else{o.chg=n('chg');o.ct=g('ct')||'red';o.months=n('months');o.emi=n('emi');o.pay=g('pay')||'self';o.note=(g('note')||'').trim();if(o.pay==='sal')o.first=g('first')||curL();else o.due=Math.min(31,n('due'))}
   return o}
-function loanPrev(o){const tot=loanTotal(o),em=loanEmi(o);if(!(+o.amt))return t('মূল টাকা, চার্জ আর কিস্তির সংখ্যা দিলে মোট পরিশোধ ও মাসিক কিস্তি এখানে দেখাবে।','Enter principal, charge and installments to see the total and monthly installment.');
-  return `${t('মোট পরিশোধ করতে হবে ','Total to repay ')}<b>${tk(tot)}</b>${tot>+o.amt?` (${t('চার্জ ','charge ')}${tk(tot-o.amt)})`:''}${em?` · ${t('মাসিক কিস্তি ','monthly ')}<b>${tk(em)}</b>`:''}${em&&+o.months?` · ${dg(o.months)} ${t('মাস','months')}`:''}`}
+function loanPrev(o){const tot=loanTotal(o),em=loanEmi(o),m=+o.months||0;if(!(+o.amt))return t('মূল টাকা, হার আর কিস্তির সংখ্যা দিন – অথবা অফিসের দেওয়া মাসিক কিস্তি আর কিস্তির সংখ্যা।','Enter principal, rate and number of installments – or the lender’s monthly installment and count.');
+  const er=loanRed(o)?effRate(o):0,f=o.pay==='sal'?(o.first||curL()):(o.start?labelOf(o.start):'');
+  return `${em?`${t('মাসিক কিস্তি ','Monthly ')}<b>${tk(em)}</b>${m?` × ${dg(m)} ${t('মাস','months')}`:''} · `:''}${t('মোট পরিশোধ ','Total ')}<b>${tk(tot)}</b>${tot>+o.amt?` · ${t('মোট চার্জ ','charge ')}<b>${tk(tot-o.amt)}</b>`:''}${er?` · ${t('কার্যকর হার ','effective rate ')}${dg((er*100).toFixed(2))}%`:''}${m&&f?` · ${t('শেষ কিস্তি ','last installment ')}${mName(addM(f,m-1))}`:''}`}
+function loanSchedHTML(ln){const sc=loanSched(ln);if(!sc.length)return'';const c=loanPaidCount(ln),f=isSal(ln)?loanFirst(ln):(ln.start?labelOf(ln.start):'');
+  return `<details${c?'':' open'}><summary>${t('মাসওয়ারি কিস্তির তালিকা','Installment schedule')} (${dg(c)}/${dg(sc.length)} ${t('দেওয়া','paid')})</summary><div class="scroll"><table class="t" style="min-width:440px"><tr><th>#</th><th>${t('মাস','Month')}</th><th style="text-align:right">${t('কিস্তি','Installment')}</th><th style="text-align:right">${t('চার্জ','Charge')}</th><th style="text-align:right">${t('মূল','Principal')}</th><th style="text-align:right">${t('বাকি মূল','Principal left')}</th></tr>
+   ${sc.map(r=>`<tr style="${r.k<c?'color:var(--mut)':''}"><td>${r.k<c?'✓':dg(r.k+1)}</td><td>${f?mName(addM(f,r.k)):''}</td><td class="amt">${num(r.emi)}</td><td class="amt">${num(r.it)}</td><td class="amt">${num(r.pr)}</td><td class="amt">${num(r.bal)}</td></tr>`).join('')}</table></div></details>`}
 function loanFormRefresh(full){if(!F||F.kind!=='loan')return;const d=loanRead();if(full){F.draft=d;const id=F.id,pre=F.preset;openForm('loan',id,pre);F.draft=null}else{const p=$('#lnprev');if(p)p.innerHTML=loanPrev(d)}}
 
 /* ================= render & navigation ================= */
@@ -1367,7 +1383,7 @@ document.addEventListener('change',e=>{const el=e.target;
   else if(el.id==='f-date'){const h=$('#f-hint');if(h&&el.value)h.innerHTML=t('হিসাবে যাবে: ','Counts in: ')+'<b>'+mName(labelOf(el.value))+'</b>'}});
 document.addEventListener('input',e=>{const el=e.target;
   if(el.id==='f-amt')updPv();
-  else if(F&&F.kind==='loan'&&/^ff-(amt|chg|months|emi|ct)$/.test(el.id))loanFormRefresh(false);
+  else if(F&&F.kind==='loan'&&/^ff-(amt|chg|months|emi|ct|first|start)$/.test(el.id))loanFormRefresh(false);
   else if(el.id==='dy-title'||el.id==='dy-text')diaryInput();
   else if(el.id==='q'||el.id==='pq'||el.id==='dq'){const k={q:'q',pq:'pq',dq:'dq'}[el.id];S.ui[k]=el.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{if(el.id==='dq'){const r=$('#dy-recent');if(r){r.innerHTML=recentHTML();hydratePhotos(r)}return}const p=el.selectionStart;render();const n=$('#'+el.id);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}},250)}});
 document.addEventListener('submit',e=>{if(e.target.id==='cform'){e.preventDefault();const i=$('#cin');ask(i.value);i.value=''}});
@@ -1669,7 +1685,7 @@ function stBuild(key,r){
   if(key==='pro'){const rows=txs.filter(x=>x.k==='pr').map(x=>{const a=acctOf(x.a);return[x.d,a.n,acctType(a),x.per?dE(x.per):'',a.sh?t('মুনাফা (শরিয়াহ)','Profit (Shariah)'):t('সুদ','Interest'),+x.m]});
     sec.push({head:[C(['তারিখ','Date']),C(['অ্যাকাউন্ট','Account']),C(['ধরন','Type']),C(['যে তারিখের','For date']),C(['প্রকৃতি','Basis']),C(['টাকা','Amount (Tk)'])],num:[5],rows,total:[5]});return{title:t('লাভ / মুনাফার স্টেটমেন্ট','Profit statement'),sheet:'Profit',sec}}
   const rows=[];txs.filter(x=>['lg','lb','lp','lc'].includes(x.k)).forEach(x=>{const ln=loanOf(x.l),out=x.k==='lg'||x.k==='lp';rows.push([x.d,ln.n,{lg:t('ধার দিলাম','Lent'),lb:t('ধার/লোন নিলাম','Borrowed'),lp:t('কিস্তি/শোধ দিলাম','Repaid'),lc:t('ফেরত পেলাম','Received back')}[x.k]+(x.n?' – '+x.n:''),out?+x.m:0,out?0:+x.m])});
-  c.loans.filter(isSal).forEach(ln=>labels.forEach(l=>{const pd=payday(l),v=salEmi(ln,l);if(v&&inR(pd,r)&&pd<=TODAY)rows.push([pd,ln.n,t('বেতন থেকে কিস্তি – ','Salary deduction – ')+mName(l),v,0])}));rows.sort((a,b)=>a[0]<b[0]?-1:1);
+  c.loans.filter(isSal).forEach(ln=>{const sc=loanSched(ln),f=loanFirst(ln);labels.forEach(l=>{const pd=payday(l),v=salEmi(ln,l);if(v&&inR(pd,r)&&pd<=TODAY){const k=mBetween(f,l),x=sc[k];rows.push([pd,ln.n,t('বেতন থেকে কিস্তি ','Salary deduction ')+dg(k+1)+(sc.length?'/'+dg(sc.length):'')+' – '+mName(l)+(x?` (${t('চার্জ','charge')} ${num(x.it)}, ${t('মূল','principal')} ${num(x.pr)})`:''),v,0])}})});rows.sort((a,b)=>a[0]<b[0]?-1:1);
   const paidIn=ln=>rows.filter(x=>x[1]===ln.n).reduce((s,x)=>s+(ln.k==='lent'?x[4]:x[3]),0);
   sec.push({sub:t('সারাংশ','Summary'),head:[C(['নাম','Name']),C(['ধরন','Type']),C(['মোট','Total (Tk)']),C(['এই সময়ে শোধ/ফেরত','Paid/received in period']),C(['এখন বাকি','Outstanding now'])],num:[2,3,4],rows:c.loans.map(ln=>[ln.n,tr(LK[ln.k]),loanTotal(ln),paidIn(ln),outst(ln)])});
   sec.push({sub:t('লেনদেন','Transactions'),head:[C(['তারিখ','Date']),C(['নাম','Name']),C(['বিবরণ','Particulars']),C(['দিলাম','Paid/given (Tk)']),C(['পেলাম','Received/taken (Tk)'])],num:[3,4],rows,total:[3,4]});
