@@ -38,8 +38,8 @@ svg.i{width:22px;height:22px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- headers ---------- */
-.hero{position:relative;color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 92px;overflow:hidden;background:linear-gradient(150deg,#053F22,#0A6B3B 60%,#12935A) center/cover}
-.hero::after{content:"";position:absolute;inset:0;opacity:.1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E")}
+.hero{position:relative;color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 84px;overflow:hidden;background:linear-gradient(150deg,#053F22,#0A6B3B 60%,#12935A) center/cover}
+.hero::after{display:none}
 .hero.ph::after{display:none}
 .hero>svg.scene{position:absolute;inset:0;width:100%;height:100%}
 .hero>*:not(svg){position:relative;z-index:1}
@@ -50,7 +50,7 @@ svg.i{width:22px;height:22px;flex:none}
 .tb svg{width:20px;height:20px}
 .hdate{margin-top:4px;font-size:13.5px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 .sub{position:relative;color:#fff;background:linear-gradient(150deg,#053F22,#0A6B3B 60%,#12935A);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 20px;overflow:hidden}
-.sub::after{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.sub::after{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='xMidYMax meet'%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='112' width='400' height='8'/%3E%3Cpath d='M150 112v-26q0-34 50-48q50 14 50 48v26z'/%3E%3Crect x='197' y='28' width='6' height='12'/%3E%3Cpath d='M200 18l3 10h-6z'/%3E%3Cpath d='M104 112v-16q0-18 26-24q26 6 26 24v16zM244 112v-16q0-18 26-24q26 6 26 24v16z'/%3E%3Crect x='76' y='46' width='8' height='66'/%3E%3Cpath d='M76 46l4-14 4 14z'/%3E%3Crect x='316' y='46' width='8' height='66'/%3E%3Cpath d='M316 46l4-14 4 14z'/%3E%3Crect x='30' y='74' width='7' height='38'/%3E%3Cpath d='M30 74l3.5-10 3.5 10z'/%3E%3Crect x='363' y='74' width='7' height='38'/%3E%3Cpath d='M363 74l3.5-10 3.5 10z'/%3E%3C/g%3E%3C/svg%3E") center bottom/100% auto no-repeat;pointer-events:none}
 .sub>*{position:relative;z-index:1}
 .sub .ttl{font-size:21px;font-weight:700;line-height:1.2}.sub small{opacity:.85;font-size:13.5px;display:block}
 .back{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;flex:none}
@@ -289,7 +289,7 @@ details p,details li{color:var(--mut);font-size:15px;margin:6px 0}details ul{pad
 :root[data-theme=dark] .dt-text{color:#CFE3F5}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dt-text{color:#CFE3F5}}
 .ent .ex,.ent .t1{font-family:'Galada','Hind Siliguri',cursive;font-weight:400}.ent .t1{font-size:17px}.ent .ex{font-size:15px}
 
-.sunarc{position:absolute;left:0;right:0;bottom:28px;width:100%;height:60px;z-index:0;pointer-events:none}.hero>.bar,.hero>.hdate{z-index:2}
+.sunarc{position:absolute;left:0;right:0;bottom:30px;width:100%;height:62px;z-index:0;pointer-events:none}.hero>.bar,.hero>.hdate{z-index:2}
 
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 14px}
 #print{display:none}
@@ -299,6 +299,82 @@ details p,details li{color:var(--mut);font-size:15px;margin:6px 0}details ul{pad
 .pmeta{border-collapse:collapse;margin-bottom:8px}.pmeta th{text-align:left;padding:2px 14px 2px 0;font-weight:600;color:#5B7266;white-space:nowrap}.pmeta td{padding:2px 0}
 .ptab{width:100%;border-collapse:collapse;font-size:11px}.ptab th{background:#0A6B3B;color:#fff;text-align:left;padding:5px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ptab td{border-bottom:1px solid #DCE8E0;padding:4px 6px;vertical-align:top}.ptab .n{text-align:right;white-space:nowrap}
 .ptab tfoot td{font-weight:700;background:#E6F0E9;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ptab tr{break-inside:avoid}.pfoot{margin-top:14px;color:#5B7266;font-size:10px}}
+
+.mosq{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:2}
+.hl small{display:block;font-size:13px;opacity:.9}.hl b{display:block;font-size:17px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.hb{display:flex;gap:6px}
+.hb .tb{height:34px;min-width:34px;border-radius:17px}
+.hdt{text-align:right;color:#fff;line-height:1.25}.hdt b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap}.hdt small{font-size:12.5px;opacity:.9}
+.hdt b::after{content:" ▾";font-size:10px;opacity:.8}
+.wq-t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wq-t b{font-size:17px;line-height:1.25}.wq-t span{font-size:14px;color:var(--mut);white-space:nowrap}
+.wq-t small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g2);font-weight:600}.wq-t small i{width:9px;height:9px;border-radius:50%;background:var(--g3)}
+.wq-t+.wq-bar{margin:8px 0}.wq-t:last-child b{font-size:14.5px;white-space:nowrap}
+.wq-bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.wq-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g3));border-radius:9px}
+.hdt small{display:block}
+.bc{padding:12px 16px}.bc .v{margin:2px 0 0}.meter{margin-top:7px}.tap{margin-top:3px}
+.qa .ic{width:48px;height:48px}.qa{gap:10px 6px}
+.cal-seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;margin-bottom:10px}.cal-seg button{flex:1;padding:8px;border-radius:10px;font-weight:600;color:var(--mut)}.cal-seg .on{background:var(--card);color:var(--g1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cal-flt{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.cal-flt button{display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13px;color:var(--mut);background:var(--card)}
+.cal-flt button i{width:10px;height:10px;border-radius:3px;opacity:.35}.cal-flt .on{color:var(--ink);border-color:var(--g3)}.cal-flt .on i{opacity:1}
+.cal-today{padding:0 12px!important;font-size:13px}
+.cal-card{padding:8px 6px}.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.calg .wd{font-size:11.5px;color:var(--mut);font-weight:600;text-align:center;padding:4px 0}.calg .wd.fr{color:var(--bad)}
+.calg button{min-height:66px;border-radius:10px;padding:3px 2px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:center;overflow:hidden}
+.calg .dn{display:flex;flex-direction:column;align-items:center;line-height:1.05}.calg .dn b{font-size:14.5px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}.calg .dn small{font-size:9.5px;color:var(--mut)}
+.calg em{font-style:normal;font-size:9.5px;line-height:1.35;color:#fff;border-radius:4px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.calg em.more{background:none;color:var(--mut);padding:0}
+.calg .fr .dn b{color:var(--bad)}.calg .td .dn b{background:var(--g1);color:#fff}.calg .on{background:var(--chip)}.calg .om{opacity:.38}
+.cal-dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.cal-dd{width:46px;text-align:center;flex:none}.cal-dd small{display:block;font-size:11.5px;color:var(--mut)}.cal-dd b{font-size:22px}
+.cal-ev{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.cal-ev>i{width:6px;align-self:stretch;border-radius:4px;flex:none}
+.cal-ev .cp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--g1)}.cal-ev .cp svg{width:17px;height:17px}
+.agd{display:flex;gap:10px;margin-bottom:8px}.agd.td .cal-dd b{color:var(--g1)}.agc{color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:5px}.agc b{display:block;font-size:14.5px}.agc small{font-size:12px;opacity:.9}
+.cal-fab{background:#fff;color:var(--g1);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+
+.pr-hero{padding:8px 14px 120px}.pr-date{position:relative;z-index:2;text-align:center}.pr-date b{display:block;font-size:15px}.pr-date small{font-size:12.5px;opacity:.9}
+.pr-wrap{margin-top:-34px;position:relative;z-index:3}
+.pr-three{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:12px 6px}.pr-three div+div{border-left:1px solid var(--line)}.pr-three small{display:block;font-size:12.5px;color:var(--mut)}.pr-three b{font-size:17px}
+.pr-h{display:flex;align-items:center;gap:8px}.bar-l{width:4px;height:20px;border-radius:3px;background:var(--g2)}
+.pr-caut{margin-left:auto;border:1px solid var(--line);border-radius:18px;padding:5px 10px;font-size:12.5px;background:var(--card);color:var(--ink)}
+.pr-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}.pr-row>i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.pr-row b{font-size:16px;min-width:70px}.pr-row span{margin-left:auto;font-size:15px;white-space:nowrap}.pr-row em{flex-basis:100%;font-style:normal;font-size:12.5px;color:var(--g2);padding-left:19px}
+.pr-row.on{background:var(--chip);margin:0 -12px;padding:11px 12px;border-radius:12px;border-top-color:transparent}.pr-row.on>i{background:var(--g3)}.pr-row.on b{color:var(--g1)}
+.pr-inf{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--warn);color:var(--warn);font-size:12px;font-weight:700;display:grid;place-items:center;font-style:italic}
+.pr-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pr-nf{flex:none;width:132px;background:var(--chip);border-radius:16px;padding:12px;text-align:center}.pr-nf svg{width:30px;height:30px;color:var(--g1)}.pr-nf b{display:block;font-size:15.5px;margin:4px 0}
+.pr-tl{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600;position:relative;padding-left:16px;text-align:left;margin:0 auto;width:max-content}.pr-tl::before{content:"";position:absolute;left:3px;top:7px;bottom:7px;width:2px;background:var(--g2)}.pr-tl span::before{content:"";position:absolute;left:0;width:8px;height:8px;border-radius:50%;background:var(--g2);margin-top:6px}
+.pr-nf small{display:block;font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.3}.pr-nf.on{background:var(--g1);color:#fff}.pr-nf.on svg,.pr-nf.on small{color:#fff}
+.pr-forb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.pr-forb>div{display:flex;gap:10px;align-items:center;background:#FBEDEC;border-radius:14px;padding:10px}
+.pr-forb svg{width:30px;height:30px;color:var(--bad);flex:none}.pr-forb b{display:block;font-size:14.5px}.pr-forb span{font-size:13.5px;white-space:nowrap}.pr-forb small{display:block;color:var(--bad);font-weight:700;font-size:12px}.pr-forb .on{outline:2px solid var(--bad)}
+.qb-row{display:flex;gap:14px;align-items:center}.qb-dial{width:52%;max-width:220px;color:var(--ink)}.qb-info{flex:1;display:flex;flex-direction:column;gap:10px}.qb-info small{display:block;font-size:12.5px;color:var(--mut)}.qb-info b{font-size:19px}
+.qb-st{font-size:13px;color:var(--mut);background:var(--chip);border-radius:10px;padding:6px 8px}.qb-st.ok{background:var(--g1);color:#fff}.qb .btn{margin-top:10px}
+.dpr{display:flex;gap:10px;width:100%;text-align:left;margin-top:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;color:#fff;backdrop-filter:blur(4px)}
+.dpr small{font-size:12.5px;opacity:.85}.dpr b{display:block;font-size:24px;line-height:1.2}.dpr .grow span{font-size:13.5px;opacity:.92}
+.dpr-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;font-size:13.5px}.dpr-r em{font-style:normal;font-size:12px;color:#F2C75C;text-align:right;max-width:150px}
+@media (prefers-color-scheme:dark){.pr-forb>div{background:#3A2422}}
+
+.card h3.pr-h{justify-content:flex-start}
+.pr-hero .sunarc{bottom:48px}.pr-hero{padding-bottom:112px}
+
+.mico{vertical-align:-2px;margin-left:2px}
+.moonc{background:linear-gradient(160deg,#0B2A22,#123D30);color:#fff}.moonc .t2{color:#CFE3D8}
+.mc-top{display:flex;gap:14px;align-items:center}.mc-big{width:96px;height:96px;flex:none}.mc-top small{font-size:12.5px;opacity:.8}.mc-top b{display:block;font-size:18px;margin:2px 0}
+.mc-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin-top:12px;text-align:center}.mc-strip svg{width:100%;max-width:30px}.mc-strip small{display:block;font-size:11px;opacity:.75}
+.mc-strip .on{background:rgba(242,199,92,.22);border-radius:10px;outline:1.5px solid #F2C75C}.mc-strip .on small{opacity:1;color:#F2C75C;font-weight:700}
+.mc-lab{display:flex;justify-content:space-between;font-size:11.5px;opacity:.7;margin-top:4px}
+
+.salr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.salr button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:14px;background:var(--chip);font-size:13px;font-weight:600}
+.salr i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;background:var(--card);color:#fff}.salr .on i{background:var(--g2);border-color:var(--g2)}.salr .on{color:var(--g1)}
+.salw{display:flex;justify-content:space-between;margin-top:12px}.sw{text-align:center}.sw i{display:block;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--g3) calc(var(--p)*360deg),var(--line) 0);mask:radial-gradient(circle,transparent 9px,#000 10px);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px)}
+.sw small{font-size:11px;color:var(--mut)}.sw.td small{color:var(--g1);font-weight:700}
+.hk{align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);line-height:1.4}
+
+.rb-top{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.rb-top>div{background:var(--chip);border-radius:14px;padding:10px 12px}.rb-top small{display:block;font-size:12.5px;color:var(--mut)}.rb-top b{font-size:20px}.bad{color:var(--bad)}
+.rb{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}.rb .t2{margin-top:2px}
+.rb-bars{display:flex;align-items:flex-end;gap:1px;height:48px;margin-top:10px}.rb-bars i{flex:1;border-radius:2px 2px 0 0}
+.rb-lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:3px}
+.rb-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.rb-g small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}.rb-g b{font-size:15px}
+.rb .t2{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
 
 </style>
 </head>
@@ -385,7 +461,7 @@ finger:'<path d="M12 11v3a8 8 0 0 0 1.5 4.7M8.5 7.5A5 5 0 0 1 17 11v2a13 13 0 0 
 send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
 cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"/>',
 star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
-search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
 wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l3-3h10l2 3M16 13.5h2"/>',
@@ -403,13 +479,15 @@ function fyNow(){const n=new Date();return n.getMonth()>=6?n.getFullYear():n.get
 const SAVE_SUG=['ডিপিএস','মুদারাবা ডিপিএস','এফডিআর','মুদারাবা টার্ম ডিপোজিট','সঞ্চয়পত্র','ট্রেজারি বন্ড','ট্রেজারি বিল','সুকুক','বীমা / তাকাফুল','প্রভিডেন্ট ফান্ড','সোনা','শেয়ার / মিউচুয়াল ফান্ড','নগদ সঞ্চয়'];
 function kindOf(n,isPF){n=String(n||'').toLowerCase();if(isPF||/প্রভিডেন্ট|provident|\bpf\b/.test(n))return'pf';if(/বীমা|তাকাফুল|insur|takaful/.test(n))return'ins';if(/সোনা|gold/.test(n))return'gold';if(/ডিপিএস|dps/.test(n))return'dps';if(/এফডিআর|fdr|টার্ম|term|সঞ্চয়পত্র|বন্ড|bond|বিল|bill|সুকুক|sukuk/.test(n))return'fdr';return'other'}
 const acctType=a=>a.tn||tr(TYPES[a.t]||TYPES.other);
-function defCfg(){return{v:4,pin:'',pinSalt:'',rec:'',recSalt:'',recEmail:'',fp:'',lang:lsGet('pd_lang')||'bn',name:'',startYear:fyNow(),cycle:26,pay:[],od:{cid:'',tenant:'',wifi:true},arch:[],cats:mkCats(),accts:[],loans:[],bills:[],sadPct:0,
-  pr:{city:'ctg',lat:22.3569,lon:91.7832,adj:[0,0,1,0,1,0],hij:-1},
+function defCfg(){return{v:7,pin:'',events:[],pinSalt:'',rec:'',recSalt:'',recEmail:'',fp:'',lang:lsGet('pd_lang')||'bn',name:'',startYear:fyNow(),cycle:26,pay:[],od:{cid:'',tenant:'',wifi:true},arch:[],cats:mkCats(),accts:[],loans:[],bills:[],sadPct:0,
+  pr:{city:'ctg',lat:22.3569,lon:91.7832,adj:[0,0,1,0,3,0],hij:-1,caut:true},
   zk:{basis:'silver',gold:0,silver:0,goldP:0,silverP:0,cash:0,biz:0,debt:0,pf:false,ins:false,recv:true,date:''},
   personal:[],vault:null}}
 function norm(c){const d=defCfg();c=Object.assign({},d,c||{});c.pr=Object.assign({},d.pr,c.pr||{});c.zk=Object.assign({},d.zk,c.zk||{});if(!Array.isArray(c.pr.adj)||c.pr.adj.length!==6)c.pr.adj=d.pr.adj;
-  ['cats','accts','loans','bills','personal','pay','arch'].forEach(k=>{if(!Array.isArray(c[k]))c[k]=d[k]});c.od=Object.assign({},d.od,c.od||{});
+  ['cats','accts','loans','bills','personal','pay','arch','events'].forEach(k=>{if(!Array.isArray(c[k]))c[k]=d[k]});c.od=Object.assign({},d.od,c.od||{});
   if(c.sal&&typeof c.sal==='object'){Object.keys(c.sal).forEach(y=>{const s=c.sal[y];if(s&&+s.gross)c.pay.push({from:y+'-07',basic:0,hr:90,allow:+s.gross||0,pfa:0,pfd:0,tax:+s.tax||0,other:(+s.other||0)+(+s.pf||0),mig:1})});delete c.sal}
+  if(!(c.v>=6)){if(c.v===5&&+c.pr.hij===0)c.pr.hij=-1;c.v=6}
+  if(!(c.v>=7)){if(c.pr.adj&&+c.pr.adj[4]===1)c.pr.adj[4]=3;c.v=7}
   c.cats.forEach(x=>{if(!x.w)x.w=x.s?'g':(/ভাড়া|rent|বাজার|grocer|বিদ্যুৎ|util|মোবাইল|mobile|যাতায়াত|transport|শিক্ষা|educ|চিকিৎসা|health|পরিবার|family|সার্ভিস|service/i.test(x.n)?'n':'w')});
   c.accts.forEach(a=>{if(!a.tn)a.tn=tr(TYPES[a.t]||TYPES.other);if(a.isPF==null)a.isPF=a.t==='pf';if(a.zk==null)a.zk=!(a.t==='pf'||a.t==='ins')});return c}
 S={cfg:defCfg(),months:{},diary:{},ui:{tab:'home',page:'',label:null,type:'all',q:'',stab:'all',ltab:'all',pk:'all',dd:null,dq:''},loaded:false,show:{cash:false,save:false,loan:false},locked:true,chat:[]};
@@ -440,8 +518,23 @@ const fyYear=l=>{const [y,m]=l.split('-').map(Number);return m>=7?y:y-1};
 const fyName=y=>dg(y+'-'+String(y+1).slice(2));
 const first=()=>S.cfg.startYear+'-07';
 const HMB=['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'],HME=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
-function hijriParts(ds){const dt=new Date(utc(addDays(ds||TODAY,+S.cfg.pr.hij||0)));let d=dt.getUTCDate(),mm=dt.getUTCMonth()+1,yy=dt.getUTCFullYear();if(mm<3){yy-=1;mm+=12}const a=Math.floor(yy/100),b=2-a+Math.floor(a/4);
+function hijriParts(ds){ds=ds||TODAY;try{const pr=S.cfg.pr,p=HV.parts(addDays(ds,-(+pr.hadj||0)),+pr.lat||22.3569,+pr.lon||91.7832);if(p)return p}catch(e){}
+  return hijriArith(ds)}
+function hijriArith(ds){const dt=new Date(utc(addDays(ds||TODAY,+S.cfg.pr.hij||0)));let d=dt.getUTCDate(),mm=dt.getUTCMonth()+1,yy=dt.getUTCFullYear();if(mm<3){yy-=1;mm+=12}const a=Math.floor(yy/100),b=2-a+Math.floor(a/4);
   const jd=Math.floor(365.25*(yy+4716))+Math.floor(30.6001*(mm+1))+d+b-1524,iyear=10631/30,sh=8.01/60;let z=jd-1948084;const cy=Math.floor(z/10631);z-=10631*cy;const j=Math.floor((z-sh)/iyear),iy=30*cy+j;z-=Math.floor(j*iyear+sh);let im=Math.floor((z+28.5001)/29.5);if(im===13)im=12;return{d:z-Math.floor(29.5001*im-29),m:im-1,y:iy}}
+const BNM=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'],BNS=['গ্রীষ্মকাল','বর্ষাকাল','শরৎকাল','হেমন্তকাল','শীতকাল','বসন্তকাল'];
+function bnDate(ds){const [y,m,d]=ds.split('-').map(Number),by=(m>4||m===4&&d>=14)?y:y-1,st=Date.UTC(by,3,14);let n=Math.round((Date.UTC(y,m-1,d)-st)/864e5);const lp=(by+1)%4===0&&((by+1)%100!==0||(by+1)%400===0);
+  const len=[31,31,31,31,31,31,30,30,30,30,lp?30:29,30];let i=0;while(n>=len[i]){n-=len[i];i++}return{d:n+1,m:i,y:by-593,s:BNS[Math.floor(i/2)]}}
+const AWD=['ইয়াওমুল আহাদ','ইয়াওমুল ইসনাইন','ইয়াওমুস সুলাসা','ইয়াওমুল আরবিআ','ইয়াওমুল খামিস','ইয়াওমুল জুমুআ','ইয়াওমুস সাবত'],AWE=['Yawm al-Ahad','Yawm al-Ithnayn','Yawm ath-Thulatha','Yawm al-Arbia','Yawm al-Khamis','Yawm al-Jumuah','Yawm as-Sabt'];
+/* Islamic day starts at Maghrib: after Maghrib show both dates like "২, ৩ রজব" */
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const sunTimes=()=>{try{return ptimes(TODAY,+S.cfg.pr.lat,+S.cfg.pr.lon)}catch(e){return null}};
+/* Hijri day begins at sunset, Bangla day at sunrise, English day at midnight */
+function hijriLine(){const HM=L()==='bn'?HMB:HME,a=hijriParts(TODAY),P=sunTimes(),eve=!!P&&nowMin()>=P.sunset;
+  let s;if(!eve)s=dg(a.d)+' '+HM[a.m]+' '+dg(a.y);else{const b=hijriParts(addDays(TODAY,1));s=a.m===b.m?dg(a.d)+', '+dg(b.d)+' '+HM[b.m]+' '+dg(b.y):dg(a.d)+' '+HM[a.m]+', '+dg(b.d)+' '+HM[b.m]+' '+dg(b.y)}
+  const w=(wday(TODAY)+(eve?1:0))%7;return{h:s+(L()==='bn'?' হি.':' AH'),aw:(L()==='bn'?AWD:AWE)[w],eve}}
+const BNME=['Boishakh','Joishtho','Asharh','Shrabon','Bhadro','Ashwin','Kartik','Agrahayan','Poush','Magh','Falgun','Chaitra'];
+function bnLine(full){const P=sunTimes(),b=bnDate(P&&nowMin()<P[1]-(+S.cfg.pr.adj[1]||0)?addDays(TODAY,-1):TODAY),bd=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);return bd(b.d)+' '+BNM[b.m]+' '+bd(b.y)+(full?' বঙ্গাব্দ, '+b.s:' · '+b.s.replace('কাল',''))}
 function hijri(ds){try{const h=hijriParts(ds);return dg(h.d)+' '+(L()==='bn'?HMB:HME)[h.m]+' '+dg(h.y)+(L()==='bn'?' হিজরি':' AH')}catch(e){return''}}
 
 /* amount parser (no eval) */
@@ -459,7 +552,7 @@ function ptimes(ds,lat,lon){
   const mid=h=>12-sun(jd+h/24).eq;
   const ang=(a,h,ccw)=>{const s=sun(jd+h/24),v=(-Math.sin(a*rad)-Math.sin(s.dec*rad)*Math.sin(lat*rad))/(Math.cos(s.dec*rad)*Math.cos(lat*rad));const T=Math.acos(Math.max(-1,Math.min(1,v)))/rad/15;return mid(h)+(ccw?-T:T)};
   const asr=h=>{const s=sun(jd+h/24);return ang(-Math.atan(1/(2+Math.tan(Math.abs(lat-s.dec)*rad)))/rad,h)};
-  const off=6-lon/15,adj=S.cfg.pr.adj;
+  const off=6-lon/15,adj=S.cfg.pr.caut===false?[0,0,0,0,0,0]:S.cfg.pr.adj;
   const r=[ang(18,5,true),ang(.833,6,true),mid(12),asr(13),ang(.833,18),ang(18,18)].map((h,i)=>Math.round((h+off)*60+(+adj[i]||0)));
   r.sunset=Math.round((ang(.833,18)+off)*60);return r;
 }
@@ -469,17 +562,20 @@ const durTxt=m=>{m=Math.max(0,Math.round(m));return m>=60?dg(Math.floor(m/60))+t
 function prayerState(){
   const n=new Date(),mm=n.getHours()*60+n.getMinutes(),P=ptimes(TODAY,+S.cfg.pr.lat,+S.cfg.pr.lon),N=ptimes(addDays(TODAY,1),+S.cfg.pr.lat,+S.cfg.pr.lon);
   const [fj,sr,dh,as,mg,is]=P;let cur=null,next=null,forbid=null;
-  if(mm<fj){cur={i:5,end:fj};next={i:0,at:fj}}
-  else if(mm<sr){cur={i:0,end:sr};next={i:2,at:dh}}
-  else if(mm<dh){cur=null;next={i:2,at:dh}}
-  else if(mm<as){cur={i:2,end:as};next={i:3,at:as}}
-  else if(mm<mg){cur={i:3,end:mg};next={i:4,at:mg}}
-  else if(mm<is){cur={i:4,end:is};next={i:5,at:is}}
-  else{cur={i:5,end:N[0]+1440};next={i:0,at:N[0]+1440}}
+  const Y=ptimes(addDays(TODAY,-1),+S.cfg.pr.lat,+S.cfg.pr.lon);let gap=null;
+  const K=S.cfg.pr.caut===false?0:5;
+  if(mm<fj-K){cur={i:5,start:Y[5]-1440,end:fj-K};next={i:0,at:fj}}
+  else if(mm<fj){cur=null;gap={start:fj-K,end:fj,n:t('সাহরির সময় শেষ','Sehri time over')};next={i:0,at:fj}}
+  else if(mm<sr){cur={i:0,start:fj,end:sr};next={i:2,at:dh}}
+  else if(mm<dh){cur=null;gap={start:sr,end:dh,n:t('ইশরাক / চাশত','Ishraq / Duha')};next={i:2,at:dh}}
+  else if(mm<as){cur={i:2,start:dh,end:as};next={i:3,at:as}}
+  else if(mm<mg){cur={i:3,start:as,end:mg};next={i:4,at:mg}}
+  else if(mm<is){cur={i:4,start:mg,end:is};next={i:5,at:is}}
+  else{cur={i:5,start:is,end:N[0]+1440-K};next={i:0,at:N[0]+1440}}
   if(mm>=sr&&mm<sr+15)forbid={n:t('সূর্যোদয়ের সময়','sunrise'),end:sr+15};
   else if(mm>=dh-6&&mm<dh)forbid={n:t('ঠিক দুপুর (যাওয়াল)','solar noon (zawal)'),end:dh};
   else if(mm>=P.sunset-15&&mm<mg)forbid={n:t('সূর্যাস্তের সময়','sunset'),end:mg};
-  return{P,mm,cur,next,forbid};
+  return{P,N,Y,mm,cur,gap,next,forbid};
 }
 
 /* ================= money calculations ================= */
@@ -566,6 +662,7 @@ function reminders(){
   c.accts.filter(a=>!a.closed&&a.start&&(+a.rate>0)).forEach(a=>profitDues(a).forEach(dd=>R.push({df:dayDiff(dd,TODAY),dd,ic:'prof',tt:t('লাভ আসার কথা: ','Profit due: ')+a.n,am:expProfit(a),est:1,go:{mode:'save',k:'pr',a:a.id,per:dd,amt:String(Math.round(expProfit(a))||'')}})));
   c.accts.filter(a=>!a.closed&&matOf(a)).forEach(a=>{const mt=matOf(a),df=dayDiff(mt,TODAY);if(df>=0&&df<=15)R.push({df,dd:mt,ic:'shield',tt:t('মেয়াদ পূর্ণ হবে: ','Matures: ')+a.n,am:bal(a,curL()),info:1,go:{acct:a.id}})});
   c.loans.filter(l=>l.k==='lent'&&/^\d{4}-/.test(String(l.dueDate||''))&&outst(l)>0).forEach(l=>{const df=dayDiff(l.dueDate,TODAY);if(df<=5)R.push({df,dd:l.dueDate,ic:'loan',tt:t('ফেরত পাওয়ার কথা: ','Due back: ')+l.n,am:outst(l),go:{mode:'loan',k:'lc',l:l.id}})});
+  calRemind().forEach(r=>R.push(r));
   if(c.zk.date){const [y,m,d]=c.zk.date.split('-').map(Number),ty=+TODAY.slice(0,4);let nx=ty+'-'+pad(m)+'-'+pad(Math.min(d,dim(ty,m)));if(nx<TODAY)nx=(ty+1)+'-'+pad(m)+'-'+pad(Math.min(d,dim(ty+1,m)));const df=dayDiff(nx,TODAY);if(df<=15)R.push({df,dd:nx,ic:'zakat',tt:t('যাকাতের হিসাবের তারিখ','Zakat calculation date'),am:0,info:1,go:{tab:'deen'}})}
   return CACHE.rem=R.sort((a,b)=>a.df-b.df);
 }
@@ -659,7 +756,7 @@ function lockClock(){const c=$('#lclk'),d=$('#ldt');if(!c)return;const n=new Dat
 function showLock(mode){LKS={mode,buf:'',first:'',code:LKS.code};const el=$('#lock');
   if(!el.dataset.b){el.dataset.b='1';el.style.display='';el.style.background='';el.innerHTML=`<div id="lvid"></div><div class="shade"></div><div class="lw"><div><div class="clk" id="lclk"></div><div class="cdt" id="ldt"></div></div><div class="glass" id="lg"></div></div>`;el.classList.add('open');scStart()}
   lockClock();drawLock()}
-function hideLock(){scStop();const el=$('#lock');el.classList.remove('open');el.innerHTML='';delete el.dataset.b;render()}
+function hideLock(){scStop();const el=$('#lock');el.classList.remove('open');el.innerHTML='';delete el.dataset.b;render();setTimeout(notifyEvents,800)}
 const dots=()=>`<div class="pd" id="pd">${[0,1,2,3].map(i=>`<i class="${i<LKS.buf.length?'f':''}"></i>`).join('')}</div>`;
 const pad3=extra=>`<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="key" data-v="${n}">${dg(n)}</button>`).join('')}${extra||'<button style="background:none"></button>'}<button data-act="key" data-v="0">${dg(0)}</button><button data-act="back" style="background:none" aria-label="Delete">⌫</button></div>`;
 function drawLock(){
@@ -701,7 +798,7 @@ setInterval(lockClock,15000);
 let toastT=null,undoFn=null;
 function toast(msg,undo,ms){const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>${undo?`<button data-act="undo">${t('ফিরিয়ে নিন','Undo')}</button>`:''}`;undoFn=undo||null;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),ms||(undo?6000:3200))}
 const opt=(arr,v)=>arr.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('');
-const topBtns=()=>`${odBtn()}<button class="tb" data-act="lang">${L()==='bn'?'EN':'বাং'}</button><button class="tb" data-act="lockn" aria-label="Lock">${svg('lock')}</button>`;
+const topBtns=()=>`${odBtn()}<button class="tb" data-act="lang">${L()==='bn'?'EN':'বাং'}</button>`;
 function hdr(title,sub,back){return `<div class="sub"><div class="bar">${back?`<button class="back" data-act="pback" aria-label="Back">${svg('back',2.4)}</button>`:''}<div class="hi"><div class="ttl">${title}</div>${sub?`<small>${sub}</small>`:''}</div>${topBtns()}</div></div>`}
 const LVC={g:'#2BC77D',y:'#F5C542',r:'#FF6B5E'};
 const lvTxt=l=>({g:t('ভালো','Good'),y:t('সাবধান','Careful'),r:t('কম','Low')})[l];
@@ -722,26 +819,47 @@ const recentTx=n=>ALL().slice().sort((p,q)=>p.d<q.d?1:p.d>q.d?-1:(q.t||0)-(p.t||
 function moonPath(cx,cy,r,ph){ph=((ph%1)+1)%1;const wax=ph<.5,c=Math.cos(2*Math.PI*ph),rx=Math.abs(r*c).toFixed(2);
   if(wax)return `M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${rx} ${r} 0 0 ${ph<.25?0:1} ${cx} ${cy-r}Z`;
   return `M${cx} ${cy-r}A${r} ${r} 0 0 0 ${cx} ${cy+r}A${rx} ${r} 0 0 ${ph>.75?1:0} ${cx} ${cy-r}Z`}
+/* real moon age from the clock (synodic month), so the drawing matches the sky */
+function moonAge(ms){const jd=(ms==null?Date.now():ms)/864e5+2440587.5,a=((jd-2451550.26)%29.530589+29.530589)%29.530589;return{age:a,ph:a/29.530589,ill:(1-Math.cos(2*Math.PI*a/29.530589))/2}}
+const MPH=[['নতুন চাঁদ (অমাবস্যা)','New moon'],['বাঁকা চাঁদ – বাড়ছে (হিলাল)','Waxing crescent (hilal)'],['প্রথম অর্ধচন্দ্র','First quarter'],['বড় হচ্ছে – প্রায় পূর্ণ','Waxing gibbous'],['পূর্ণিমা (বদর)','Full moon'],['ছোট হচ্ছে – প্রায় পূর্ণ','Waning gibbous'],['শেষ অর্ধচন্দ্র','Last quarter'],['বাঁকা চাঁদ – কমছে','Waning crescent']];
+const mphName=ph=>{const a=(((ph%1)+1)%1)*29.53,c=[1,6.4,8.4,13.8,15.8,21.1,23.1,28.5].findIndex(x=>a<x);return tr(MPH[c<0?0:c])};
+/* a moon with its dark side faintly visible so the phase reads clearly */
+function moonG(cx,cy,r,ph,glow){return `${glow?`<circle cx="${cx}" cy="${cy}" r="${r*1.18}" fill="#F6E7B0" opacity=".12"/>`:''}<circle cx="${cx}" cy="${cy}" r="${r}" fill="#24382E" stroke="#F6E7B0" stroke-opacity=".45" stroke-width="${Math.max(.6,r/14)}"/><path d="${moonPath(cx,cy,r,ph)}" fill="#F8EBBE"/>${r>=20?`<g fill="#D9C88E" opacity=".55"><circle cx="${cx-r*.3}" cy="${cy-r*.25}" r="${r*.12}"/><circle cx="${cx+r*.25}" cy="${cy+r*.3}" r="${r*.09}"/><circle cx="${cx+r*.1}" cy="${cy-r*.45}" r="${r*.06}"/></g><path d="${moonPath(cx,cy,r,ph)}" fill="none"/>`:''}`}
+const moonIco=(s)=>{const m=moonAge();return `<svg class="mico" viewBox="0 0 24 24" width="${s||16}" height="${s||16}" aria-hidden="true">${moonG(12,12,10,m.ph)}</svg>`};
 const mix=(a,b,k)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-k)+parseInt(b.substr(i+1,2),16)*k).toString(16).padStart(2,'0')).join('');
+const sunIco=(x,y,up,anc)=>{const dx=anc==='end'?-8:8;return `<g transform="translate(${x+dx} ${y})" stroke="#FFD27A" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M-6 2a6 6 0 0 1 12 0"/><path d="M-9 2h18M0-8v-2M-6-6l-1-1M6-6l1-1"/><path d="${up?'M0-1v-5M-2-4l2-2 2 2':'M0-6v5M-2-3l2 2 2-2'}" stroke="#fff"/></g>`};
 function sunSVG(){
-  const P=ptimes(TODAY,+S.cfg.pr.lat,+S.cfg.pr.lon),n=new Date(),mm=n.getHours()*60+n.getMinutes(),sr=P[1],ss=P.sunset,day=mm>=sr&&mm<=ss,f=Math.max(0,Math.min(1,(mm-sr)/(ss-sr)));
-  const X=k=>20+360*k,Y=k=>70-58*4*k*(1-k),pts=k=>X(k).toFixed(1)+' '+Y(k).toFixed(1);
-  let path='M'+pts(0),done='M'+pts(0);for(let i=1;i<=40;i++){path+=' L'+pts(i/40);if(i/40<=f)done+=' L'+pts(i/40)}
-  const g=Math.min(1,Math.min(f,1-f)/.28),sun=mix('#FF5A36','#FFE27A',g),glow=mix('#FF7A50','#FFF0B0',g);
-  const mk=(m,lab)=>{const k=(m-sr)/(ss-sr);if(k<=0||k>=1)return'';return `<circle cx="${X(k)}" cy="${Y(k)}" r="2.6" fill="#fff" opacity=".8"/><text x="${X(k)}" y="${Y(k)-6}" fill="#fff" opacity=".85" font-size="9.5" text-anchor="middle">${lab} ${hm(m)}</text>`};
-  const h=hijriParts(TODAY),ph=(h.d-.5)/29.53,mx=day?0:X(.05+.9*Math.min(1,(mm>ss?mm-ss:mm+1440-ss)/(sr+1440-ss)));
-  const mk2=day?'':`<circle cx="${mx}" cy="26" r="9" fill="#fff" opacity=".12"/><path d="${moonPath(mx,26,9,ph)}" fill="#F6E7B0"/><text x="${mx}" y="48" fill="#fff" opacity=".85" font-size="9.5" text-anchor="middle">${dg(h.d)} ${(L()==='bn'?HMB:HME)[h.m]}</text>`;
-  return `<svg class="sunarc" id="sunarc" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-   <line x1="6" y1="70" x2="394" y2="70" stroke="#fff" stroke-opacity=".35"/>
-   <path d="${path}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="3 5"/>
-   ${day?`<path d="${done}" fill="none" stroke="${sun}" stroke-width="2.4"/>`:''}
-   ${mk(P[2],t('যোহর','Dhuhr'))}${mk(P[3],t('আসর','Asr'))}
-   <text x="6" y="66" fill="#FFD1CC" font-size="9.5" text-anchor="start">${t('সূর্যোদয় ','Sunrise ')}${hm(sr)}</text><text x="394" y="66" fill="#FFD1CC" font-size="9.5" text-anchor="end">${t('সূর্যাস্ত ','Sunset ')}${hm(ss)}</text>
-   ${day?`<circle cx="${X(f)}" cy="${Y(f)}" r="14" fill="${glow}" opacity=".3"/><circle cx="${X(f)}" cy="${Y(f)}" r="7.5" fill="${sun}"/>`:mk2}</svg>`}
+  const ps=prayerState(),P=ps.P,N=ps.N,Y=ps.Y,mm=ps.mm,sr=P[1],ss=P.sunset,day=mm>=sr&&mm<=ss;
+  let a0,a1,marks;
+  if(day){a0=sr;a1=ss;marks=[[P[2],t('যোহর','Dhuhr')],[P[3],t('আসর','Asr')]]}
+  else{const late=mm>ss;a0=late?ss:Y.sunset-1440;a1=late?N[1]+1440:sr;const fj=late?N[0]+1440:P[0],is=late?P[5]:Y[5]-1440,mg=late?P[4]:Y[4]-1440,th=fj-(fj-mg)/3;marks=[[is,t('ইশা','Isha')],[th,t('তাহাজ্জুদ','Tahajjud')],[fj,t('ফজর','Fajr')]]}
+  const f=Math.max(0,Math.min(1,(mm-a0)/(a1-a0)));
+  const X=k=>22+356*k,Yp=k=>62-48*4*k*(1-k),pts=k=>X(k).toFixed(1)+' '+Yp(k).toFixed(1);
+  let done='M'+pts(0),rest='M'+pts(f);for(let i=1;i<=48;i++){const k=i/48;if(k<=f)done+=' L'+pts(k);else rest+=' L'+pts(k)}done+=' L'+pts(f);
+  const g=Math.min(1,Math.min(f,1-f)/.28),sun=mix('#FF5A36','#FFE27A',g),glow=mix('#FF7A50','#FFF0B0',g),lc=day?sun:'#E9E4C8';
+  const mk=(m,lab)=>{const k=(m-a0)/(a1-a0);if(k<=.02||k>=.98)return'';return `<circle cx="${X(k)}" cy="${Yp(k)}" r="2.6" fill="#fff" opacity="${k<=f?.95:.6}"/><text x="${X(k)}" y="${Yp(k)-6}" fill="#fff" opacity=".9" font-size="9.5" text-anchor="middle">${lab} ${hm(m)}</text>`};
+  const ph=moonAge().ph;
+  const L1=day?[t('সূর্যোদয় ','Sunrise '),sr,1]:[t('সূর্যাস্ত ','Sunset '),a0,0],R1=day?[t('সূর্যাস্ত ','Sunset '),ss,0]:[t('সূর্যোদয় ','Sunrise '),a1,1];
+  return `<svg class="sunarc" id="sunarc" data-act="page" data-v="prayer" style="cursor:pointer" viewBox="0 0 400 76" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+   <line x1="4" y1="62" x2="396" y2="62" stroke="#fff" stroke-opacity=".3"/>
+   <path d="${rest}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="2 5"/>
+   <path d="${done}" fill="none" stroke="${lc}" stroke-width="2.4" stroke-linecap="round"/>
+   ${marks.map(x=>mk(x[0],x[1])).join('')}${day?'':`<g opacity=".85"><path d="M193 30a5 5 0 1 0 6 6a4 4 0 0 1-6-6z" fill="#F6E7B0"/><text x="204" y="37" fill="#fff" font-size="9.5">${t('মধ্যরাত ','Midnight ')}${hm((a0+a1)/2)}</text></g>`}
+   ${sunIco(4,70,L1[2],'start')}<text x="24" y="74" fill="#FFE1B8" font-size="9.5" text-anchor="start">${L1[0]}${hm(L1[1])}</text>
+   ${sunIco(396,70,R1[2],'end')}<text x="376" y="74" fill="#FFE1B8" font-size="9.5" text-anchor="end">${R1[0]}${hm(R1[1])}</text>
+   ${day?`<circle cx="${X(f)}" cy="${Yp(f)}" r="14" fill="${glow}" opacity=".3"/><circle cx="${X(f)}" cy="${Yp(f)}" r="7.5" fill="${sun}"/>`:moonG(+X(f).toFixed(1),+Yp(f).toFixed(1),10,ph,1)}</svg>`}
+function mosqueSVG(){return `<svg class="mosq" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#04331C" opacity=".55">
+  <rect x="0" y="146" width="400" height="14"/>
+  <path d="M140 146v-34q0-42 60-60q60 18 60 60v34z"/><rect x="196" y="40" width="8" height="14"/><path d="M200 28l4 12h-8z"/>
+  <path d="M86 146v-22q0-22 32-30q32 8 32 30v22zM250 146v-22q0-22 32-30q32 8 32 30v22z"/>
+  <rect x="58" y="62" width="10" height="84"/><path d="M58 62l5-18 5 18z"/><rect x="332" y="62" width="10" height="84"/><path d="M332 62l5-18 5 18z"/>
+  <rect x="20" y="96" width="8" height="50"/><path d="M20 96l4-12 4 12z"/><rect x="372" y="96" width="8" height="50"/><path d="M372 96l4-12 4 12z"/></g>
+  <g fill="#F2C75C" opacity=".35"><rect x="190" y="118" width="20" height="28" rx="10"/><rect x="160" y="124" width="12" height="20" rx="6"/><rect x="228" y="124" width="12" height="20" rx="6"/></g></svg>`}
 function prayCard(){
-  const ps=prayerState(),c=ps.cur,n=ps.next;
-  return `<div class="pnow"><div><small>${c?t('চলমান ওয়াক্ত','Current prayer'):t('এখন ফরজ ওয়াক্ত নেই','No fard prayer now')}</small><b>${c?tr(PN[c.i]):t('ইশরাক / চাশত','Ishraq / Duha')}</b><span>${c?t('শেষ হতে ','Ends in ')+durTxt(c.end-ps.mm):t('যোহর পর্যন্ত','Until Dhuhr')}</span></div>
-   <div><small>${t('পরের ওয়াক্ত','Next prayer')}</small><b>${tr(PN[n.i])} · ${hm(n.at)}</b><span>${t('শুরু হতে ','Starts in ')+durTxt(n.at-ps.mm)}</span></div></div>
+  const ps=prayerState(),c=ps.cur||Object.assign({i:-1},ps.gap),pct=Math.max(0,Math.min(1,(ps.mm-c.start)/(c.end-c.start)));
+  return `<div class="wq"><div class="wq-t"><b>${c.i>=0?tr(PN[c.i]):esc(c.n||'')}</b><span>${hm(c.start)} – ${hm(c.end)}</span></div>
+   <div class="wq-bar"><i style="width:${Math.max(3,Math.round(pct*100))}%"></i></div>
+   <div class="wq-t"><small><i></i>${c.i>=0?t('চলমান','Current'):t('ফরজ ওয়াক্ত নেই','No fard prayer now')}</small><b>${durTxt(c.end-ps.mm)} ${t('বাকি','left')}</b></div></div>
    ${ps.forbid?`<div class="forbid"><i></i>${t('এখন নামাজের নিষিদ্ধ সময়','Prayer not allowed now')} · ${esc(ps.forbid.n)} · ${durTxt(ps.forbid.end-ps.mm)} ${t('বাকি','left')}</div>`:''}`}
 const masked='৳ ••••••';
 function cards(){
@@ -770,9 +888,11 @@ function vHome(){
   const needBk=hasData&&(!lb||Date.now()-lb>7*864e5);
   const cats=c.cats.map(x=>({x,s:a.byCat[x.id]||0,b:+x.b||0})).filter(o=>o.s>0||o.b>0).sort((p,q)=>(q.b?q.s/q.b:0)-(p.b?p.s/p.b:0)||q.s-p.s);
   const de=S.diary[TODAY],rt=recentTx(5);
-  return `<div class="hero ${S.hdr?'ph':''}" ${S.hdr?`style="background-image:linear-gradient(rgba(3,32,17,.45),rgba(3,32,17,.78)),url('${S.hdr}')"`:''}><div class="bar"><div class="av">${esc((c.name||'P').trim().charAt(0).toUpperCase())}</div><div class="hi"><small>${t('আসসালামু আলাইকুম','Assalamu alaikum')}</small><b>${esc(c.name||'Pocket Diary')}</b></div>${topBtns()}</div>
-   <div class="hdate">${wdName(TODAY)}, ${dL(TODAY)} · ${esc(hijri())}</div>${sunSVG()}</div>
-   <div class="wrap"><div class="pray" id="pcard" data-act="tab" data-v="deen" style="cursor:pointer">${prayCard()}</div>
+  const hl=hijriLine();
+  return `<div class="hero ${S.hdr?'ph':''}" ${S.hdr?`style="background-image:linear-gradient(rgba(3,32,17,.45),rgba(3,32,17,.78)),url('${S.hdr}')"`:''}>${S.hdr?'':mosqueSVG()}
+   <div class="hrow"><div class="hl"><small>${t('আসসালামু আলাইকুম','Assalamu alaikum')}</small><b>${esc(c.name||'Pocket Diary')}</b></div><div class="hr"><div class="hb">${topBtns()}</div><button class="hdt" data-act="cal"><b>${wdName(TODAY)}, ${dL(TODAY)}</b><small>${hl.h} ${moonIco(14)}</small><small>${bnLine()}</small></button></div></div>
+   ${sunSVG()}</div>
+   <div class="wrap"><div class="pray" id="pcard" data-act="page" data-v="prayer" style="cursor:pointer">${prayCard()}</div>
    <div class="carousel" id="car">${cs.join('')}</div><div class="dots" id="dots">${cs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
    <div class="card"><div class="qa">${qa.map(q=>`<button data-act="${q[2]}"><span class="ic">${svg(q[0])}</span>${q[1]}</button>`).join('')}</div></div>
    ${FSH&&!fsOK?`<div class="banner"><span class="ico" style="color:var(--gold)">${svg('cloud')}</span><div class="grow"><b>${t('অটো-ব্যাকআপ বন্ধ আছে','Auto-backup paused')}</b>${t('চালু রাখতে একবার চাপুন','Tap once to resume')}</div><button class="btn s" data-act="fsresume">${t('চালু','Resume')}</button></div>`:needBk?`<div class="banner"><span class="ico" style="color:var(--gold)">${svg('cloud')}</span><div class="grow"><b>${t('ব্যাকআপ নিন','Back up now')}</b>${lb?t('শেষ ব্যাকআপ ','Last backup ')+dg(Math.floor((Date.now()-lb)/864e5))+t(' দিন আগে',' days ago'):t('এখনো কোনো ব্যাকআপ নেই','No backup yet')} · OneDrive</div><button class="btn s" data-act="backup">${t('ব্যাকআপ','Back up')}</button></div>`:''}
@@ -830,7 +950,7 @@ function vSavings(){
      <div class="card"><h3>${t('আসছে / বাকি লাভ','Upcoming & due profit')}<span class="pill gd">${t('এই অর্থবছরে ','This FY ')}${tk(fyTot)}</span></h3>${due.length?due.sort((p,q)=>p.dd<q.dd?-1:1).map(d=>`<div class="row btn-row" data-act="prq" data-id="${d.a.id}" data-per="${d.dd}"><div class="ico" style="color:var(--gold)">${svg('prof')}</div><div class="grow"><div class="t1">${esc(d.a.n)}</div><div class="t2">${dL(d.dd)} · ${t('আনুমানিক ','about ')}${tk(expProfit(d.a))}</div></div>${d.late?`<span class="pill r">${t('লিখুন','Record')}</span>`:`<span class="pill">${dg(dayDiff(d.dd,TODAY))} ${t('দিন','days')}</span>`}</div>`).join(''):`<div class="empty">${t('এফডিআর/মুদারাবায় হার ও লাভের সময় দিলে এখানে তারিখ দেখাবে।','Add a rate and profit schedule to an FDR to see dates here.')}</div>`}</div>
      <div class="card"><h3>${t('পাওয়া লাভ','Profit received')}</h3>${prs.length?prs.slice(0,60).map(txRow).join(''):`<div class="empty">${t('এখনো কোনো লাভ লেখা হয়নি।','No profit recorded yet.')}</div>`}</div>`;
   }else{
-    const mk=a=>matOf(a)||'9999',list=c.accts.filter(a=>(st==='all'||acctType(a)===st)).sort((a,b)=>mk(a)<mk(b)?-1:mk(a)>mk(b)?1:0),open=list.filter(a=>!a.closed),cl=list.filter(a=>a.closed);
+    const mk=a=>matOf(a)||'9999',list=c.accts.filter(a=>(st==='all'||acctType(a)===st)).sort((a,b)=>mk(a)<mk(b)?-1:mk(a)>mk(b)?1:(bal(b,curL())-bal(a,curL()))||((+b.amt||0)-(+a.amt||0))),open=list.filter(a=>!a.closed),cl=list.filter(a=>a.closed);
     const typ=st==='all'?'':st,stA=list.filter(a=>!a.closed);
     h+=`<div class="btns"><button class="btn s" data-act="newacct" data-v="${esc(typ)}">${svg('plus')} ${st==='all'?t('নতুন সঞ্চয়/বিনিয়োগ','New saving/investment'):t('নতুন ','New ')+esc(st)}</button>${stA.some(a=>+a.amt>0)||st==='all'?`<button class="btn s gh" data-act="q-dep">${t('কিস্তি/জমা','Deposit')}</button>`:''}${stA.some(a=>+a.rate>0)||st==='all'?`<button class="btn s gh" data-act="q-pr">${t('লাভ লিখুন','Record profit')}</button>`:''}${stA.some(a=>!a.isPF)||st==='all'?`<button class="btn s gh" data-act="q-wd">${t('উত্তোলন','Withdraw')}</button>`:''}</div>`;
     h+=open.length?`<div class="agrid">${open.map(acctCard).join('')}</div>`:`<div class="empty">${t('এখানে এখনো কিছু নেই। উপরের বাটন দিয়ে যোগ করুন।','Nothing here yet. Add one with the button above.')}</div>`;
@@ -904,13 +1024,12 @@ function vDeen(){
   const gross=parts.reduce((s,x)=>s+x[1],0),net=gross-(+z.debt||0),nis=z.basis==='gold'?87.48*(+z.goldP||0):612.36*(+z.silverP||0),due=nis>0&&net>=nis?net*.025:0;
   const zi=(k,lab,ex)=>`<label class="f"><span>${lab}</span><input class="in" data-path="cfg.zk.${k}" data-t="n" inputmode="decimal" value="${esc(z[k]||'')}" placeholder="0"${ex||''}></label>`;
   const cur=ps.cur;
-  return `<div class="dhero">${deenSky()}<div class="bar"><div class="hi"><div class="ttl" style="font-size:21px;font-weight:700">${t('দ্বীন','Deen')}</div><small>${esc(hijri())}</small></div><select class="tb" style="appearance:none;padding:0 12px" data-path="cfg.pr.city" data-t="city" aria-label="City">${opt(Object.keys(CITY).map(k=>[k,tr(CITY[k][0])]),c.pr.city)}</select>${topBtns()}</div>
-   <div class="arc">${arcSVG(ps)}</div>
-   <div class="nowbig"><b>${cur?tr(PN[cur.i]):t('ইশরাক / চাশত','Ishraq / Duha')}</b><span>${cur?t('শেষ হতে ','ends in ')+durTxt(cur.end-ps.mm):''} · ${t('পরের ','next ')}${tr(PN[ps.next.i])} ${hm(ps.next.at)} (${durTxt(ps.next.at-ps.mm)})</span></div>
-   ${ps.forbid?`<div class="forbid" style="background:rgba(214,69,61,.3);color:#FFD5D0;justify-content:center"><i style="background:#FF8A80"></i>${t('এখন নামাজের নিষিদ্ধ সময়','Prayer not allowed now')} · ${esc(ps.forbid.n)}</div>`:''}
-   <div class="pgrid">${items.map(x=>`<div class="${x[2]} ${x[3]===ps.next.i?'on':''}"><small>${x[0]}</small><b>${hm(x[1])}</b></div>`).join('')}</div>
-   <div style="text-align:center;margin-top:10px;font-size:14.5px;opacity:.92">${t('সাহরি শেষ ','Sehri ends ')}<b>${hm(P[0]-1)}</b> · ${t('ইফতার ','Iftar ')}<b>${hm(P[4])}</b></div></div>
-  <div class="wrap"><div class="cols"><div>
+  const hl=hijriLine(),nx=ps.next,cw=cur?tr(PN[cur.i]):(ps.gap&&ps.gap.n)||'';
+  const hg=c.hajj||{},hgN=(+hg.amt||0)-(+hg.saved||0),hgM=hg.year?Math.max(1,(+hg.year-+TODAY.slice(0,4))*12-(+TODAY.slice(5,7))+12):0;
+  return `<div class="dhero">${deenSky()}<div class="bar"><div class="hi"><div class="ttl" style="font-size:21px;font-weight:700">${t('দ্বীন','Deen')}</div><small>${hl.h} · ${hl.aw}</small></div>${topBtns()}</div>
+   <button class="dpr" data-act="page" data-v="prayer"><div class="grow"><small>${t('চলমান ওয়াক্ত','Current prayer')}</small><b>${esc(cw)}</b><span>${cur?durTxt(cur.end-ps.mm)+t(' বাকি',' left')+' · ':''}${t('পরের ','Next ')}${tr(PN[nx.i])} ${hm(nx.at)}</span></div>
+    <div class="dpr-r"><span>${t('সাহরি ','Sehri ')}${(()=>{const T=prTable();return hm(ps.mm<T.P[0]?T.sahriToday:T.sahri)})()}</span><span>${t('ইফতার ','Iftar ')}${hm(P[4])}</span><em>${t('নামাজের সময়, নিষিদ্ধ সময় ও কিবলা','Prayer times, forbidden times & Qibla')} ›</em></div></button></div>
+  <div class="wrap">${salahCard()}<div class="cols"><div>
    <div class="feat fz"><h3>${svg('zakat')} ${t('যাকাত হিসাব','Zakat calculator')}<span class="pill gd">${due?tk(due):t('নিসাব হয়নি','Below nisab')}</span></h3>
     <div class="note">${t('সঞ্চয় অ্যাকাউন্টের ব্যালেন্স নিজে থেকেই যোগ হয়। বাকিগুলো লিখুন।','Savings balances are added automatically. Fill in the rest.')}</div>
     <div class="fg">${zi('cash',t('হাতে/ব্যাংকে নগদ (৳)','Cash in hand/bank (Tk)'))}${zi('biz',t('ব্যবসার পণ্য/অন্যান্য (৳)','Business stock/other (Tk)'))}${zi('gold',t('সোনা (গ্রাম)','Gold (grams)'))}${zi('goldP',t('সোনার দাম/গ্রাম','Gold price/gram'))}${zi('silver',t('রুপা (গ্রাম)','Silver (grams)'))}${zi('silverP',t('রুপার দাম/গ্রাম','Silver price/gram'))}${zi('debt',t('এখন পরিশোধযোগ্য দেনা (৳)','Debts due now (Tk)'))}<label class="f"><span>${t('যাকাতের বার্ষিক তারিখ','Yearly zakat date')}</span><input class="in" type="date" data-path="cfg.zk.date" data-t="s" value="${esc(z.date)}"></label></div>
@@ -951,7 +1070,10 @@ function vDeen(){
     <p class="t2 wrapt">${t('এটা সাধারণ ধারণা, ফতোয়া বা আর্থিক পরামর্শ নয়। সিদ্ধান্তের আগে নির্ভরযোগ্য আলেমের পরামর্শ নিন।','General guidance only, not a fatwa or financial advice. Consult a trusted scholar.')}</p></div>
    <div class="card"><h3>${t('ইসলামিক মানি ম্যানেজমেন্ট','Islamic money management')}</h3><div class="guide">
     ${[[t('হালাল উপার্জন','Earn halal'),t('আয়ের উৎস পরিষ্কার রাখা প্রথম শর্ত।','A clean source of income comes first.')],[t('মধ্যপন্থা','Moderation'),t('অপচয়ও নয়, কৃপণতাও নয় (১৭:২৯)। বাজেট এই ভারসাম্যের হাতিয়ার।','Neither wasteful nor miserly (17:29). A budget keeps that balance.')],[t('পরিবারের হক আগে','Family first'),t('খাবার, বাসস্থান, শিক্ষা, চিকিৎসা আগে নিশ্চিত করুন।','Secure food, housing, education and health first.')],[t('সুদ বর্জন','Avoid riba'),t('সুদ দেওয়া-নেওয়া দুটোই এড়ান (২:২৭৫)।','Avoid paying and receiving interest (2:275).')],[t('ঋণ লিখে রাখা ও দ্রুত শোধ','Record and repay debts'),t('ঋণ লিখে রাখুন (২:২৮২), সামর্থ্য হলেই শোধ করুন।','Write debts down (2:282) and repay as soon as you can.')],[t('যাকাত ও সদকা','Zakat and sadaqah'),t('নিসাব হলে বছরে একবার যাকাত; সদকা নিয়মিত, অল্প হলেও।','Zakat yearly at nisab; sadaqah regularly, even a little.')],[t('ভবিষ্যতের জন্য সঞ্চয়','Save for lean times'),t('সুসময়ে জমিয়ে দুঃসময়ের প্রস্তুতি – ইউসুফ (আ.)-এর ঘটনা (১২:৪৭-৪৮)।','Store in good years for hard ones – the story of Yusuf (12:47–48).')]].map((x,i)=>`<div class="gi"><span class="n">${dg(i+1)}</span><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div></div>
-   <div class="card"><details><summary>${t('নামাজের সময় মসজিদের সাথে মেলান (মিনিট +/−)','Match your mosque (± minutes)')}</summary><div class="fg" style="margin-top:8px">${PN.map((n,i)=>`<label class="f"><span>${tr(n)}</span><input class="in" data-path="cfg.pr.adj.${i}" data-t="n" inputmode="numeric" value="${esc(c.pr.adj[i])}"></label>`).join('')}<label class="f"><span>${t('হিজরি তারিখ সমন্বয় (দিন)','Hijri date adjust (days)')}</span><input class="in" data-path="cfg.pr.hij" data-t="n" inputmode="numeric" value="${esc(c.pr.hij)}"></label></div><p>${t('হিসাব: করাচি পদ্ধতি (ফজর-ইশা ১৮°), হানাফি আসর – বাংলাদেশে প্রচলিত। নিষিদ্ধ সময়: সূর্যোদয়ের পর ১৫ মিনিট, যোহরের আগে প্রায় ৬ মিনিট, সূর্যাস্তের আগে ১৫ মিনিট।','Karachi method (18°), Hanafi Asr. Forbidden: 15 min after sunrise, about 6 min before Dhuhr, 15 min before sunset.')}</p></details></div>
+   <div class="cols"><div>${ramadanCard()}${qurbaniCard()}</div><div>${halalInvCard()}${ribaCard()}</div></div>
+   <div class="feat"><h3>${svg('star')} ${t('উমরাহ / হজ সঞ্চয় লক্ষ্য','Umrah / Hajj savings goal')}${hgN>0&&hgM?`<span class="pill gd">${t('মাসে ','')}${tk(Math.ceil(hgN/hgM))}${t('',' / month')}</span>`:''}</h3>
+    <div class="fg"><label class="f"><span>${t('মোট খরচ (৳)','Total cost (Tk)')}</span><input class="in" data-path="cfg.hajj.amt" data-t="n" inputmode="decimal" value="${esc(hg.amt||'')}" placeholder="0"></label><label class="f"><span>${t('কোন সালে যেতে চান','Target year')}</span><input class="in" data-path="cfg.hajj.year" data-t="n" inputmode="numeric" value="${esc(hg.year||'')}" placeholder="2032"></label><label class="f"><span>${t('এ পর্যন্ত জমা (৳)','Saved so far (Tk)')}</span><input class="in" data-path="cfg.hajj.saved" data-t="n" inputmode="decimal" value="${esc(hg.saved||'')}" placeholder="0"></label></div>
+    ${+hg.amt?`<div class="hbar" style="height:12px"><i style="width:${Math.min(100,(+hg.saved||0)/(+hg.amt)*100)}%;background:var(--g3)"></i></div><p class="t2 wrapt">${dg(Math.round(Math.min(100,(+hg.saved||0)/(+hg.amt)*100)))}% ${t('জমা হয়েছে','saved')}${hgN>0&&hgM?` · ${t('বাকি ','remaining ')}${tk(hgN)} · ${dg(hgM)} ${t('মাসে প্রতি মাসে ','months: ')}${tk(Math.ceil(hgN/hgM))}${t(' রাখলেই হবে।',' a month.')}`:''}</p>`:`<p class="t2 wrapt">${t('খরচ ও সাল দিলে প্রতি মাসে কত রাখতে হবে দেখাবে। শরিয়াহভিত্তিক সঞ্চয়ে রাখুন।','Enter the cost and year to see how much to set aside each month. Keep it in Shariah-based savings.')}</p>`}</div>
   </div>`;
 }
 
@@ -963,6 +1085,7 @@ function vMore(){
   <div class="card" id="s-prof" style="margin-top:14px"><h3>${t('প্রোফাইল','Profile')}</h3><div class="fg"><label class="f"><span>${t('নাম','Name')}</span>${inp('cfg.name','s',c.name)}</label><label class="f"><span>${t('ভাষা','Language')}</span><select class="cell" data-path="cfg.lang" data-t="s">${opt([['bn','বাংলা'],['en','English']],c.lang)}</select></label><label class="f"><span>${t('মাস শুরু হয় যে তারিখে','Month starts on day')}</span>${inp('cfg.cycle','n',c.cycle)}</label><label class="f"><span>${t('প্রথম অর্থবছর (জুলাই, সাল)','First financial year (July of)')}</span>${inp('cfg.startYear','n',c.startYear)}</label></div>
    <div class="note">${t('২৬ দিলে ২৬ অক্টোবর – ২৫ নভেম্বর হবে “নভেম্বর”। ক্যালেন্ডার মাস চাইলে ১।','With 26, 26 Oct – 25 Nov counts as “November”. Use 1 for calendar months.')}</div></div>
   <div class="card" id="s-sec"><h3>${svg('lock')} ${t('নিরাপত্তা','Security')}</h3>
+   <div class="row btn-row" data-act="lockn"><div class="grow"><div class="t1">${t('এখনই লক করুন','Lock now')}</div><div class="t2">${t('২ মিনিট অ্যাপের বাইরে থাকলে নিজে থেকেই লক হয়','Also locks by itself after 2 minutes away')}</div></div>${svg('lock')}</div>
    <div class="row btn-row" data-act="chpin"><div class="grow"><div class="t1">${t('PIN বদলান','Change PIN')}</div></div>${svg('chev')}</div>
    <div class="row btn-row" data-act="fpreg"><div class="grow"><div class="t1">${t('আঙুলের ছাপ','Fingerprint')}</div><div class="t2">${c.fp?t('চালু – লক স্ক্রিনে আঙুলের বাটন চাপুন','On – tap the fingerprint key on the lock screen'):t('চালু করতে চাপুন','Tap to turn on')}</div></div>${c.fp?`<button class="btn s gh" data-act="fpoff">${t('বন্ধ','Off')}</button>`:svg('chev')}</div>
    <div class="row btn-row" data-act="mailon"><div class="grow"><div class="t1">${t('ইমেইলে PIN রিসেট','PIN reset by email')}</div><div class="t2 wrapt">${odMailOK()?t('চালু ✓ – PIN ভুলে গেলে সাথে সাথে কোড যাবে','On ✓ – a code is emailed when you forget the PIN'):t('চালু করতে চাপুন (OneDrive সংযুক্ত থাকতে হবে, একবার সাইন-ইন)','Tap to turn on (needs OneDrive, one sign-in)')}</div></div>${svg('chev')}</div>
@@ -994,7 +1117,7 @@ function vMore(){
    ${odHttps()?'':`<div class="note">${t('এখন ফাইলটি সরাসরি খোলা আছে। OneDrive সিঙ্ক, আঙুলের ছাপ আর মাইক পুরোপুরি চালাতে অ্যাপটি GitHub Pages ঠিকানা থেকে ইনস্টল করুন (গাইড দেখুন)।','The file is open directly. Install the app from its GitHub Pages address for OneDrive sync, fingerprint and mic (see the guide).')}</div>`}
    <div class="sect">${t('হাতে ব্যাকআপ (ফাইল)','Manual backup (file)')}</div>
    <div class="btns"><button class="btn s gh" data-act="backup">${svg('share')} ${t('ব্যাকআপ ফাইল','Backup file')}</button><label class="btn s gh" style="cursor:pointer">${t('ফাইল থেকে ফেরত','Restore from file')}<input type="file" id="restore" accept=".json,application/json" class="hidden"></label><button class="btn s gh" data-act="csv">${t('সব লেনদেন (CSV)','All transactions (CSV)')}</button></div>
-   <div class="btns"><span class="t2" style="align-self:center">Pocket Diary · ${t('সংস্করণ','version')} 3.1</span><button class="btn s dg" data-act="wipe">${t('সব মুছে নতুন শুরু','Erase everything')}</button></div></div></div>`;
+   <div class="btns"><span class="t2" style="align-self:center">Pocket Diary · ${t('সংস্করণ','version')} 3.2</span><button class="btn s dg" data-act="wipe">${t('সব মুছে নতুন শুরু','Erase everything')}</button></div></div></div>`;
 }
 
 const payStat=s=>`<div><small>${t('গ্রোস','Gross')}</small><b style="font-size:16px">${num(s.gross)}</b></div><div><small>${t('PF কর্তন','PF deducted')}</small><b style="font-size:16px">${num(s.pfd)}</b></div><div class="on"><small>${t('নেট পে','Net pay')}</small><b style="font-size:16px">${num(s.net)}</b></div>`;
@@ -1335,21 +1458,21 @@ function loanFormRefresh(full){if(!F||F.kind!=='loan')return;const d=loanRead();
 
 /* ================= render & navigation ================= */
 const TABS=[['home','home',['হোম','Home']],['ledger','list',['লেনদেন','Activity']],['diary','book',['ডায়েরি','Diary']],['deen','moon',['দ্বীন','Deen']],['more','more',['সেটআপ','Setup']]];
-const PAGES={spend:()=>vSpend(),savings:()=>vSavings(),loans:()=>vLoans(),personal:()=>vPersonal(),chat:()=>vChat()};
+const PAGES={prayer:()=>vPrayer(),cal:()=>vCal(),spend:()=>vSpend(),savings:()=>vSavings(),loans:()=>vLoans(),personal:()=>vPersonal(),chat:()=>vChat()};
 const VIEWS={home:()=>vHome(),ledger:()=>vLedger(),diary:()=>vDiary(),deen:()=>vDeen(),more:()=>vMore()};
 function render(){
-  touch();if(!S.ui.label)S.ui.label=curL();document.documentElement.lang=L();
+  touch();if(S.ui.page!=='prayer')qOff();if(!S.ui.label)S.ui.label=curL();document.documentElement.lang=L();
   const pg=S.ui.page,v=pg&&PAGES[pg]?PAGES[pg]:(VIEWS[S.ui.tab]||VIEWS.home);const y=window.scrollY;
   $('#app').innerHTML=v();
   $('#nav').innerHTML=TABS.map(x=>x[0]==='diary'?`<button class="dia ${S.ui.tab==='diary'&&!pg?'on':''}" data-go="diary"><span class="b">${svg(x[1])}</span><span class="l">${tr(x[2])}</span></button>`:`<button class="${S.ui.tab===x[0]&&!pg?'on':''}" data-go="${x[0]}">${svg(x[1])}<span>${tr(x[2])}</span></button>`).join('');
-  $('#fab').innerHTML=pg==='chat'?'':`<button class="fab" data-act="q-chat" aria-label="${t('সহকারী','Assistant')}">${svg('chat')}</button>`;
+  $('#fab').innerHTML=pg==='chat'||pg==='cal'||pg==='prayer'?'':`<button class="fab" data-act="q-chat" aria-label="${t('সহকারী','Assistant')}">${svg('chat')}</button>`;
   window.scrollTo(0,y);hydratePhotos($('#app'));
   const car=$('#car');if(car)car.addEventListener('scroll',()=>{const w=car.firstElementChild.offsetWidth+12,i=Math.round(car.scrollLeft/w);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
   const ta=$('#dy-text');if(ta){ta.style.height='auto';ta.style.height=Math.max(260,ta.scrollHeight)+'px'}
   const st=$('#strip .on');if(st)st.scrollIntoView({inline:'center',block:'nearest'});
   if(pg==='chat')setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),20);
 }
-const ROUTES=['home','ledger','diary','deen','more','spend','savings','loans','personal','chat'];
+const ROUTES=['prayer','cal','home','ledger','diary','deen','more','spend','savings','loans','personal','chat'];
 function route(h){if(PAGES[h]){S.ui.page=h}else if(VIEWS[h]){S.ui.page='';S.ui.tab=h}}
 function go(tab){if(S.ui.tab==='diary')diaryWrite();S.ui.page='';S.ui.tab=tab;if(tab==='diary'&&!S.ui.dd)S.ui.dd=TODAY;S.ui.navd=true;location.hash=tab;render();window.scrollTo(0,0)}
 function openPage(p){if(S.ui.tab==='diary')diaryWrite();S.ui.page=p;S.ui.navd=true;location.hash=p;render();window.scrollTo(0,0)}
@@ -1361,19 +1484,22 @@ setInterval(()=>{if(!S.loaded||S.locked)return;const d=dnow();if(d!==TODAY){TODA
 /* ================= events ================= */
 function setPath(el){
   const parts=el.dataset.path.split('.'),tp=el.dataset.t;let o=S;for(let i=0;i<parts.length-1;i++){if(o[parts[i]]==null)o[parts[i]]={};o=o[parts[i]]}const key=parts[parts.length-1];
-  let v=el.value;if(tp==='n'){const x=calc(v);v=isNaN(x)?0:x}else if(tp==='b')v=el.checked;
+  let v=el.value;if(tp==='n'){const x=calc(v);v=isNaN(x)?0:x}else if(tp==='b')v=el.checked;else if(tp==='b2')v=v==='1';
+  if(tp==='city'&&v==='gps'){gpsLoc();return}
   if(tp==='city'){const cc=CITY[v];S.cfg.pr.city=v;S.cfg.pr.lat=cc[1];S.cfg.pr.lon=cc[2]}else o[key]=v;
   touch();saveAll();
   const m=el.dataset.path.match(/^cfg\.pay\.(\d+)\./);if(m){const e=S.cfg.pay[+m[1]];delete e.mig;const c=$('#ps'+m[1]);if(c)c.innerHTML=payStat(slip(e));if(/\.from$/.test(el.dataset.path))render()}
   const bt=$('#budtot');if(bt)bt.textContent=tk(S.cfg.cats.reduce((s,x)=>s+(+x.b||0),0));
   if(el.dataset.path==='cfg.lang'){lsSet('pd_lang',v);render()}
   if(/^cfg\.(startYear|cycle)$/.test(el.dataset.path)){S.ui.label=curL();render()}
-  if(S.ui.tab==='deen'&&!S.ui.page&&!/^cfg\.pr\.adj/.test(el.dataset.path))render();
+  if(S.ui.tab==='deen'&&!S.ui.page&&!/^cfg\.pr\.adj/.test(el.dataset.path))setTimeout(()=>{const ae=document.activeElement,p=ae&&ae.dataset&&ae.dataset.path;render();if(p){const n=document.querySelector(`[data-path="${p}"]`);if(n)n.focus()}},0);
+  if(S.ui.page==='prayer'&&!/^cfg\.pr\.(adj|hij)/.test(el.dataset.path))render();
 }
 function wipeAll(){idbAll('photos').then(ph=>Object.keys(ph).forEach(k=>idbDel('photos',k)));S.cfg=defCfg();S.months={};S.diary={};VK=null;VITEMS=null;S.chat=[];saveAll(true);touch()}
 document.addEventListener('change',e=>{const el=e.target;
   if(el.dataset&&el.dataset.path){setPath(el);return}
   if(F&&F.kind==='loan'&&(el.id==='ff-k'||el.id==='ff-pay')){loanFormRefresh(true);return}
+  if(el.id==='ev-k'){const y=$('#ev-y');if(y)y.value=/bday|anniv/.test(el.value)?'y':'n';return}
   if(el.id==='restore')restoreFile(el.files[0]);
   else if(el.id==='dyphoto'&&el.files.length)diaryPhotos([...el.files]);
   else if(el.id==='dy-date'&&el.value)diaryOpen(el.value);
@@ -1420,7 +1546,7 @@ document.addEventListener('click',async e=>{
     case'q-bill':go('more');setTimeout(()=>{const el=$('#s-bud');el&&el.scrollIntoView({behavior:'smooth'})},60);break;
     case'q-per':openPage('personal');break;case'q-chat':openPage('chat');break;
     case'goset':{const v=d.v;if(v==='sav')openPage('savings');else if(v==='loan')openPage('loans');else if(v==='per')openPage('personal');else{go('more');setTimeout(()=>{const el=$('#s-'+v);el&&el.scrollIntoView({behavior:'smooth'})},60)}break}
-    case'rem':{const r=reminders()[+d.i];if(!r)break;if(r.go.tab)go(r.go.tab);else if(r.go.acct)openForm('acct',r.go.acct);else openTx(r.go);break}
+    case'rem':{const r=reminders()[+d.i];if(!r)break;if(r.go.cal)openCal(r.go.cal.slice(0,7),r.go.cal);else if(r.go.tab)go(r.go.tab);else if(r.go.acct)openForm('acct',r.go.acct);else openTx(r.go);break}
     case'backup':shareBackup();break;case'odconnect':odLogin(false);break;case'odsync':odSync(true);toast(t('সিঙ্ক শুরু হয়েছে','Sync started'));break;case'odoff':if(!d.sure){d.sure=1;b.textContent=t('নিশ্চিত? আবার চাপুন','Sure? Tap again');break}odOff();break;
     case'odrestore':if(!d.sure){d.sure=1;b.textContent=t('ফোনের ডেটা OneDrive-এরটা দিয়ে বদলাবে – আবার চাপুন','Phone data will be replaced by OneDrive’s – tap again');break}odRestore();break;
     case'odtap':if(OD.state==='signin')odLogin(false);else{odSync(true);toast(OD_TXT()||t('সিঙ্ক হচ্ছে…','Syncing…'))}break;case'fspick':fsPick();break;case'fsresume':fsResume();break;
@@ -1485,6 +1611,12 @@ document.addEventListener('click',async e=>{
     case'pdel':{if(!d.sure){d.sure=1;b.textContent='?';break}const dd=S.ui.dd||TODAY,en=S.diary[dd];if(en){en.photos=(en.photos||[]).filter(x=>x!==d.id);idbDel('photos',d.id);saveAll(true);const ph=$('#dy-ph');if(ph){ph.innerHTML=photosHTML(en);hydratePhotos(ph)}}break}
     /* chat */
     case'ask':ask(d.v);break;
+    case'cal':openCal();break;case'qon':qOn();break;case'sal':salToggle(+d.v);break;case'gps':gpsLoc();break;case'toast':toast(d.v);break;case'calm':S.ui.cal.ym=addM(S.ui.cal.ym,+d.v);render();break;case'caltoday':S.ui.cal.ym=TODAY.slice(0,7);S.ui.cal.sel=TODAY;render();break;
+    case'cald':S.ui.cal.sel=d.v;S.ui.cal.ym=d.v.slice(0,7);S.ui.cal.v='m';render();break;case'calv':S.ui.cal.v=d.v;render();break;
+    case'calf':{S.cfg.calShow=calShow();S.cfg.calShow[d.v]=!S.cfg.calShow[d.v];saveAll(true);render();break}
+    case'caladd':calForm();setTimeout(()=>{const i=$('#ev-t');i&&i.focus()},60);break;case'caledit':calForm(d.id);break;case'calsave':calSave();break;
+    case'caldel':{if(!d.sure){d.sure=1;b.textContent=t('আবার চাপুন','Tap again');break}S.cfg.events=S.cfg.events.filter(x=>x.id!==d.id);saveAll(true);touch();closeSheet();render();break}
+    case'ntfon':try{Notification.requestPermission().then(p=>{toast(p==='granted'?t('নোটিফিকেশন চালু হয়েছে','Notifications on'):t('অনুমতি দেওয়া হয়নি','Permission not given'));render();notifyEvents()})}catch(err){toast(t('এই ফোনে নোটিফিকেশন চালু করা গেল না','Notifications are not available here'))}break;
     case'coachall':S.ui.coachAll=!S.ui.coachAll;render();break;
     case'stmt':openStmt();break;case'strng':$('#st-from').value=d.f;$('#st-to').value=d.t;break;case'stx':stmtExcel();break;case'stp':stmtPdf();break;
   }
@@ -1728,6 +1860,257 @@ function stmtPdf(){const {r,docs}=stDocs(),h=holder(),fmt=v=>typeof v==='number'
    <p class="pfoot">${t('এটি Pocket Diary অ্যাপ থেকে তৈরি ব্যক্তিগত হিসাব – কোনো ব্যাংকের দাপ্তরিক স্টেটমেন্ট নয়।','Generated by the Pocket Diary app for personal records – not an official bank statement.')}</p></section>`).join('');
   let pr=$('#print');if(!pr){pr=document.createElement('div');pr.id='print';document.body.appendChild(pr)}pr.innerHTML=html;
   const old=document.title;document.title='Pocket-Diary-Statement-'+r.f+'-to-'+r.to;closeSheet();setTimeout(()=>{try{window.print()}catch(e){toast(t('এই ফোনে প্রিন্ট/PDF চালু নেই','Print/PDF is not available here'))}setTimeout(()=>{document.title=old},1500)},150)}
+
+/* ================= calendar (Google Calendar style) ================= */
+/* Bangladesh government holidays – Ministry of Public Administration gazette (2027 list published 5 Nov 2026). g=general, e=executive order, o=optional/area */
+const HOL={
+ '2026-12-16':['বিজয় দিবস','Victory Day','g'],'2026-12-25':['বড়দিন','Christmas Day','g'],
+ '2027-01-24':['শবে বরাত','Shab-e-Barat','e'],'2027-02-21':['শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস','Intl. Mother Language Day','g'],
+ '2027-03-05':['জুমাতুল বিদা','Jumatul Bidaa','g'],'2027-03-07':['শবে কদর','Shab-e-Qadr','e'],
+ '2027-03-08':['ঈদুল ফিতরের ছুটি','Eid-ul-Fitr holiday','e'],'2027-03-09':['ঈদুল ফিতরের ছুটি','Eid-ul-Fitr holiday','e'],'2027-03-10':['ঈদুল ফিতর','Eid-ul-Fitr','g'],
+ '2027-03-11':['ঈদুল ফিতরের ছুটি','Eid-ul-Fitr holiday','e'],'2027-03-12':['ঈদুল ফিতরের ছুটি','Eid-ul-Fitr holiday','e'],
+ '2027-03-26':['স্বাধীনতা ও জাতীয় দিবস','Independence Day','g'],'2027-04-13':['চৈত্র সংক্রান্তি (পার্বত্য তিন জেলা)','Chaitra Sankranti (Hill Districts)','o'],
+ '2027-04-14':['পহেলা বৈশাখ','Bengali New Year','e'],'2027-05-01':['মে দিবস','May Day','g'],
+ '2027-05-15':['ঈদুল আজহার ছুটি','Eid-ul-Azha holiday','e'],'2027-05-16':['ঈদুল আজহার ছুটি','Eid-ul-Azha holiday','e'],'2027-05-17':['ঈদুল আজহা','Eid-ul-Azha','g'],
+ '2027-05-18':['ঈদুল আজহার ছুটি','Eid-ul-Azha holiday','e'],'2027-05-19':['ঈদুল আজহার ছুটি','Eid-ul-Azha holiday','e'],'2027-05-20':['বুদ্ধ পূর্ণিমা','Buddha Purnima','g'],
+ '2027-06-16':['আশুরা','Ashura','e'],'2027-08-05':['জুলাই গণঅভ্যুত্থান দিবস','July Uprising Day','g'],'2027-08-15':['ঈদে মিলাদুন্নবী (সা.)','Eid-e-Miladunnabi','g'],
+ '2027-08-25':['জন্মাষ্টমী','Janmashtami','g'],'2027-10-09':['দুর্গাপূজা (নবমী)','Durga Puja (Nabami)','e'],'2027-10-10':['বিজয়া দশমী','Bijoya Dashami','g'],
+ '2027-11-07':['জাতীয় বিপ্লব ও সংহতি দিবস','National Revolution & Solidarity Day','g'],'2027-12-16':['বিজয় দিবস','Victory Day','g'],'2027-12-25':['বড়দিন','Christmas Day','g']};
+const ISL=[[0,1,['হিজরি নববর্ষ','Islamic New Year']],[0,10,['আশুরা','Ashura'],/Ashura/],[6,27,['শবে মেরাজ','Shab-e-Meraj']],[7,15,['শবে বরাত','Shab-e-Barat'],/Barat/],[8,1,['রমজান শুরু','Ramadan begins']],[8,27,['শবে কদর','Shab-e-Qadr'],/Qadr/],[9,1,['ঈদুল ফিতর','Eid-ul-Fitr'],/Fitr/],[11,9,['আরাফার দিন','Day of Arafah']],[11,10,['ঈদুল আজহা','Eid-ul-Azha'],/Azha/],[2,12,['ঈদে মিলাদুন্নবী (সা.)','Eid-e-Miladunnabi'],/Milad/]];
+const EVT={bday:['জন্মদিন','Birthday','#E8710A'],anniv:['বিবাহবার্ষিকী','Anniversary','#D81B60'],special:['বিশেষ দিন','Special day','#8E24AA'],work:['কাজ / মিটিং','Work / meeting','#1E88E5'],other:['অন্যান্য','Other','#039BE5']};
+const REMS=[['0',['ঐদিন','On the day']],['1',['১ দিন আগে','1 day before']],['3',['৩ দিন আগে','3 days before']],['7',['১ সপ্তাহ আগে','1 week before']]];
+const CAL_C={hol:'#D50000',isl:'#0B8043',mine:'#039BE5'};
+function calShow(){return Object.assign({hol:true,isl:true,mine:true},S.cfg.calShow||{})}
+function evOccurs(e,d){if(e.d>d)return false;if(e.y==='y'||e.y===true)return e.d.slice(5)===d.slice(5);if(e.y==='m')return e.d.slice(8)===d.slice(8);return e.d===d}
+function islOn(d){if(HOL[d])return'';const h=hijriParts(d),x=ISL.find(z=>z[0]===h.m&&z[1]===h.d);if(!x)return'';if(x[3])for(let k=-3;k<=3;k++){const o=HOL[addDays(d,k)];if(o&&x[3].test(o[1]))return''}return tr(x[2])}
+/* everything that happens on one date, Google-style chips */
+function dayItems(d){const sh=calShow(),R=[];
+  if(sh.hol&&HOL[d]){const h=HOL[d];R.push({c:CAL_C.hol,t:L()==='bn'?h[0]:h[1],s:h[2]==='g'?t('সাধারণ ছুটি','Public holiday'):h[2]==='e'?t('নির্বাহী আদেশে ছুটি','Holiday (executive order)'):t('এলাকাভিত্তিক / ঐচ্ছিক','Area / optional'),hol:1})}
+  if(sh.isl){const il=islOn(d);if(il)R.push({c:CAL_C.isl,t:il,s:t('চাঁদ দেখার ওপর নির্ভরশীল','Depends on moon sighting')})}
+  if(sh.mine)(S.cfg.events||[]).filter(e=>evOccurs(e,d)).forEach(e=>R.push({c:(EVT[e.k]||EVT.other)[2],t:e.t,s:tr(EVT[e.k]||EVT.other)+(e.y==='y'||e.y===true?t(' · প্রতি বছর',' · yearly'):e.y==='m'?t(' · প্রতি মাস',' · monthly'):''),e}));
+  return R}
+function nextOcc(e,from){from=from||TODAY;if(e.y==='y'||e.y===true){const y=+from.slice(0,4);let d=y+e.d.slice(4);if(d<from)d=(y+1)+e.d.slice(4);return d<e.d?e.d:d}
+  if(e.y==='m'){let d=from.slice(0,8)+e.d.slice(8);if(d<from)d=addM(from.slice(0,7),1)+'-'+e.d.slice(8);return d<e.d?e.d:d}return e.d}
+function gcalLink(e){const d=nextOcc(e),d2=addDays(d,1),q=new URLSearchParams({action:'TEMPLATE',text:e.t,dates:d.replace(/-/g,'')+'/'+d2.replace(/-/g,''),details:'Pocket Diary'+(e.n?' – '+e.n:'')});if(e.y==='y'||e.y===true)q.set('recur','RRULE:FREQ=YEARLY');if(e.y==='m')q.set('recur','RRULE:FREQ=MONTHLY');return 'https://calendar.google.com/calendar/render?'+q}
+function openCal(ym,sel){S.ui.cal={ym:ym||TODAY.slice(0,7),sel:sel||TODAY,v:(S.ui.cal&&S.ui.cal.v)||'m'};openPage('cal')}
+function vCal(){
+  const C=S.ui.cal=S.ui.cal||{ym:TODAY.slice(0,7),sel:TODAY,v:'m'},[y,m]=C.ym.split('-').map(Number),first=C.ym+'-01',n=dim(y,m),lead=(wday(first)+1)%7,cells=[];
+  for(let i=lead;i>0;i--)cells.push(addDays(first,-i));for(let i=0;i<n;i++)cells.push(addDays(first,i));while(cells.length%7)cells.push(addDays(cells[cells.length-1],1));
+  const HM=L()==='bn'?HMB:HME,h1=hijriParts(first),h2=hijriParts(addDays(first,n-1)),sh=calShow();
+  const WD=L()==='bn'?['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র']:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+  const top=`<div class="sub"><div class="bar"><button class="back" data-act="pback" aria-label="Back">${svg('back',2.4)}</button><div class="hi"><div class="ttl">${MN(m-1)} ${dg(y)}</div><small>${HM[h1.m]}${h1.m!==h2.m?' – '+HM[h2.m]:''} ${dg(h2.y)}</small></div>
+    <button class="tb" data-act="calm" data-v="-1" aria-label="Previous month">‹</button><button class="tb cal-today" data-act="caltoday">${t('আজ','Today')}</button><button class="tb" data-act="calm" data-v="1" aria-label="Next month">›</button></div></div>`;
+  const seg=`<div class="cal-seg"><button class="${C.v==='m'?'on':''}" data-act="calv" data-v="m">${t('মাস','Month')}</button><button class="${C.v==='l'?'on':''}" data-act="calv" data-v="l">${t('তালিকা','Schedule')}</button></div>
+    <div class="cal-flt">${[['hol',t('সরকারি ছুটি','Govt holidays')],['isl',t('ইসলামিক দিন','Islamic days')],['mine',t('আমার দিন','My events')]].map(x=>`<button class="${sh[x[0]]?'on':''}" data-act="calf" data-v="${x[0]}"><i style="background:${CAL_C[x[0]]}"></i>${x[1]}</button>`).join('')}</div>`;
+  let body;
+  if(C.v==='m'){
+    const sel=C.sel,hs=hijriParts(sel),it=dayItems(sel);
+    body=`<div class="card cal-card"><div class="calg">${WD.map((w,i)=>`<div class="wd ${i===6?'fr':''}">${w}</div>`).join('')}
+     ${cells.map(d=>{const its=dayItems(d),hp=hijriParts(d),hol=its.some(x=>x.hol);return `<button class="${d.slice(0,7)!==C.ym?'om':''} ${d===TODAY?'td':''} ${d===sel?'on':''} ${wday(d)===5||hol?'fr':''}" data-act="cald" data-v="${d}"><span class="dn"><b>${dg(+d.slice(8))}</b><small>${hp.d===1?HM[hp.m].split(' ')[0]:dg(hp.d)}</small></span>${its.slice(0,2).map(x=>`<em style="background:${x.c}">${esc(x.t)}</em>`).join('')}${its.length>2?`<em class="more">+${dg(its.length-2)}</em>`:''}</button>`}).join('')}</div></div>
+     <div class="card cal-day"><div class="cal-dh"><div class="cal-dd"><small>${(L()==='bn'?WB:WE)[wday(sel)].slice(0,L()==='bn'?99:3)}</small><b>${dg(+sel.slice(8))}</b></div><div class="grow"><div class="t1">${dL(sel)}</div><div class="t2">${dg(hs.d)} ${HM[hs.m]} ${dg(hs.y)}</div></div></div>
+      ${it.length?it.map(evRow).join(''):`<div class="empty">${t('এই দিনে কিছু নেই। নিচের + চেপে যোগ করুন।','Nothing on this day. Tap + to add.')}</div>`}</div>`}
+  else{
+    const days=[];for(let i=0;i<120&&days.length<40;i++){const d=addDays(TODAY,i),its=dayItems(d);if(its.length)days.push([d,its])}
+    let lastM='';body=days.length?days.map(([d,its])=>{const mh=d.slice(0,7)!==lastM?`<div class="sect">${MN(+d.slice(5,7)-1)} ${dg(+d.slice(0,4))}</div>`:'';lastM=d.slice(0,7);
+      return mh+`<div class="agd ${d===TODAY?'td':''}"><div class="cal-dd"><small>${(L()==='bn'?WB:WE)[wday(d)].slice(0,L()==='bn'?99:3)}</small><b>${dg(+d.slice(8))}</b></div><div class="grow">${its.map(x=>`<div class="agc" style="background:${x.c}" data-act="cald" data-v="${d}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>`).join('')}</div></div>`}).join(''):`<div class="empty">${t('সামনের ৪ মাসে কিছু নেই।','Nothing in the next 4 months.')}</div>`}
+  return top+`<div class="wrap">${seg}${body}
+   <div class="note">${t('সরকারি ছুটি জনপ্রশাসন মন্ত্রণালয়ের ২০২৭ সালের প্রজ্ঞাপন অনুযায়ী; ধর্মীয় ছুটি চাঁদ দেখার ওপর বদলাতে পারে। অ্যাপ খুললে মার্ক করা দিনের রিমাইন্ডার দেখাবে ও নোটিফিকেশন আসবে; অ্যাপ বন্ধ থাকলেও নিশ্চিত অ্যালার্ট চাইলে দিনটির পাশের Google Calendar বাটন চাপুন।','Public holidays follow the Ministry of Public Administration 2027 gazette; religious holidays may shift with moon sighting. Reminders show when you open the app; for alerts while it is closed, use the Google Calendar button next to an event.')}</div>
+   ${'Notification' in window&&Notification.permission!=='granted'?`<button class="btn s gh" data-act="ntfon">${svg('bell')} ${t('ফোন নোটিফিকেশন চালু করুন','Turn on phone notifications')}</button>`:''}</div>
+   <button class="fab cal-fab" data-act="caladd" aria-label="${t('দিন যোগ করুন','Add event')}">${svg('plus',2.6)}</button>`}
+function evRow(x){return `<div class="cal-ev"><i style="background:${x.c}"></i><div class="grow"><div class="t1">${esc(x.t)}</div><div class="t2">${esc(x.s)}${x.e?' · '+tr((REMS.find(r=>r[0]===String(x.e.r))||REMS[1])[1]):''}${x.e&&x.e.n?' · '+esc(x.e.n):''}</div></div>
+  ${x.e?`<a class="cp" href="${gcalLink(x.e)}" target="_blank" rel="noopener" aria-label="Google Calendar">${svg('cal')}</a><button class="cp" data-act="caledit" data-id="${x.e.id}" aria-label="Edit">${svg('edit')}</button>`:''}</div>`}
+function calForm(id){const C=S.ui.cal,e=(S.cfg.events||[]).find(x=>x.id===id)||{d:C.sel,k:'bday',r:1,y:'y',t:'',n:''};F={kind:'calev',id:e.id||''};
+  sheetOpen(`<div class="shh"><b>${e.id?t('দিন সম্পাদনা','Edit event'):t('নতুন দিন যোগ করুন','Add event')}</b><button data-act="close" aria-label="Close">✕</button></div>
+   <label class="f"><span>${t('শিরোনাম','Title')}</span><input class="in" id="ev-t" value="${esc(e.t)}" placeholder="${t('যেমন: মায়ের জন্মদিন','e.g. Mum’s birthday')}"></label>
+   <div class="fg"><label class="f"><span>${t('তারিখ','Date')}</span><input class="in" type="date" id="ev-d" value="${e.d}"></label><label class="f"><span>${t('ধরন','Type')}</span><select class="in" id="ev-k">${opt(Object.keys(EVT).map(k=>[k,tr(EVT[k])]),e.k)}</select></label></div>
+   <div class="fg"><label class="f"><span>${t('পুনরাবৃত্তি','Repeat')}</span><select class="in" id="ev-y">${opt([['n',t('একবার','Does not repeat')],['y',t('প্রতি বছর','Every year')],['m',t('প্রতি মাস','Every month')]],e.y===true?'y':(e.y||'n'))}</select></label>
+    <label class="f"><span>${t('মনে করাবে','Reminder')}</span><select class="in" id="ev-r">${opt(REMS.map(r=>[r[0],tr(r[1])]),String(e.r))}</select></label></div>
+   <label class="f"><span>${t('নোট (ঐচ্ছিক)','Note (optional)')}</span><input class="in" id="ev-n" value="${esc(e.n||'')}"></label>
+   <div class="btns">${e.id?`<button class="btn s gh" data-act="caldel" data-id="${e.id}">${t('মুছুন','Delete')}</button>`:''}<button class="btn" data-act="calsave">${t('সেভ করুন','Save')}</button></div>`)}
+function calSave(){const tt=($('#ev-t')||{}).value||'',d=$('#ev-d').value;if(!tt.trim()||!d){toast(t('শিরোনাম ও তারিখ দিন','Add a title and date'));return}
+  S.cfg.events=S.cfg.events||[];const o={id:F.id||uid(),d,t:tt.trim(),k:$('#ev-k').value,r:+$('#ev-r').value,y:$('#ev-y').value,n:$('#ev-n').value.trim()};
+  const i=S.cfg.events.findIndex(x=>x.id===o.id);if(i>=0)S.cfg.events[i]=o;else S.cfg.events.push(o);
+  saveAll(true);touch();closeSheet();S.ui.cal.sel=d;S.ui.cal.ym=d.slice(0,7);render();toast(t('সেভ হয়েছে','Saved'))}
+function calRemind(){const R=[];(S.cfg.events||[]).forEach(e=>{const d=nextOcc(e),df=dayDiff(d,TODAY),lead=+e.r||0;if(df>=0&&(df===0||df<=lead))R.push({df,dd:d,ic:'cal',tt:(df===0?t('আজ: ','Today: '):df===1?t('আগামীকাল: ','Tomorrow: '):'')+e.t,am:0,info:1,go:{cal:d}})});
+  [0,1,2].forEach(k=>{const d=addDays(TODAY,k);if(HOL[d]&&HOL[d][2]!=='o')R.push({df:k,dd:d,ic:'cal',tt:(k===0?t('আজ ছুটি: ','Holiday today: '):k===1?t('আগামীকাল ছুটি: ','Holiday tomorrow: '):t('ছুটি: ','Holiday: '))+(L()==='bn'?HOL[d][0]:HOL[d][1]),am:0,info:1,go:{cal:d}});
+    else if(k<2){const il=islOn(d);if(il)R.push({df:k,dd:d,ic:'moon',tt:(k?t('আগামীকাল: ','Tomorrow: '):t('আজ: ','Today: '))+il,am:0,info:1,go:{cal:d}})}});return R}
+async function notifyEvents(){try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+  for(const r of calRemind()){const key='pd_nt_'+r.tt+r.dd;if(lsGet(key))continue;lsSet(key,'1');const o={body:dL(r.dd),icon:'icons/icon-192.png',tag:key};
+    try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.showNotification(r.tt,o);else new Notification(r.tt,o)}catch(e){}}}catch(e){}}
+
+/* ================= PRAYER TIMES PAGE (Muslim Bangla style) ================= */
+const KAABA=[21.4225,39.8262];
+function qibla(lat,lon){const r=Math.PI/180,f1=lat*r,f2=KAABA[0]*r,dl=(KAABA[1]-lon)*r;
+  const b=(Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))/r+360)%360;
+  const a=Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2,km=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));return{b,km}}
+const caut=()=>S.cfg.pr.caut!==false;
+/* full day table: fard ranges, nafl, forbidden */
+function prTable(){const c=S.cfg.pr,P=ptimes(TODAY,+c.lat,+c.lon),N=ptimes(addDays(TODAY,1),+c.lat,+c.lon),k=caut()?1:0,sr=P[1],ss=P.sunset,dh=P[2];
+  const fard=[[0,P[0],sr-k],[2,dh,P[3]-k],[3,P[3],ss],[4,P[4],P[5]-k],[5,P[5],N[0]+1440-(k?5:0)]];
+  const night=N[0]+1440-P[4];
+  const nafl=[[t('তাহাজ্জুদ','Tahajjud'),'moon',N[0]+1440-night/3,N[0]+1440-(k?5:0),t('রাতের শেষ তৃতীয়াংশ উত্তম','Best in the last third of the night')],
+    [t('ইশরাক','Ishraq'),'sunrise',sr+15,dh-7,t('সূর্যোদয়ের ১৫ মিনিট পর','15 min after sunrise')],
+    [t('চাশত','Duha'),'sun',sr+Math.round((dh-sr)/2),dh-7,t('দিনের এক-চতুর্থাংশ পর থেকে','From a quarter of the day')],
+    [t('আউয়াবিন','Awwabin'),'sunset',P[4]+10,P[5]-k,t('মাগরিবের ফরজ-সুন্নাতের পর','After Maghrib fard and sunnah')]];
+  const forb=[[t('সূর্যোদয়','Sunrise'),'sunrise',sr,sr+14],[t('দুপুর (যাওয়াল)','Midday (zawal)'),'sun',dh-6,dh-1],[t('সূর্যাস্ত','Sunset'),'sunset',ss-14,ss]];
+  return{P,N,fard,nafl,forb,sahri:N[0]+1440-(k?5:0),sahriToday:P[0]-(k?5:0),iftar:P[4]}}
+const PIC={moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3v3M15.5 4.5h3"/>',sunrise:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6V3M4.9 10.9 3.5 9.5M19.1 10.9l1.4-1.4"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',sunset:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 3v5M9.5 5.5 12 8l2.5-2.5"/>'};
+const pic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${PIC[k]}</svg>`;
+function vPrayer(){
+  const c=S.cfg,T=prTable(),ps=prayerState(),mm=ps.mm,hl=hijriLine(),q=qibla(+c.pr.lat,+c.pr.lon),inR=(a,b)=>mm>=a&&mm<b||mm+1440>=a&&mm+1440<b;
+  const curI=ps.cur?ps.cur.i:-1;
+  return `<div class="sub"><div class="bar"><button class="back" data-act="pback" aria-label="Back">${svg('back',2.4)}</button><div class="hi"><div class="ttl">${t('নামাজের সময়','Prayer times')}</div><small>${hl.h} · ${hl.aw} ${moonIco(14)}</small></div>
+    <select class="tb" style="appearance:none;padding:0 12px" data-path="cfg.pr.city" data-t="city" aria-label="City">${opt(Object.keys(CITY).map(k=>[k,tr(CITY[k][0])]).concat(c.pr.city==='gps'?[['gps',t('আমার লোকেশন','My location')]]:[]),c.pr.city)}</select><button class="tb" data-act="gps" aria-label="${t('আমার লোকেশন','My location')}">${svg('pin')}</button></div></div>
+  <div class="hero pr-hero">${mosqueSVG()}<div class="pr-date"><b>${wdName(TODAY)}, ${dL(TODAY)}</b><small>${bnLine(true)}</small></div>${sunSVG()}</div>
+  <div class="wrap pr-wrap"><div class="pray" id="pcard">${prayCard()}</div>
+   <div class="card pr-three"><div><small>${t('সাহরি শেষ','Sehri ends')}</small><b>${hm(mm<T.P[0]?T.sahriToday:T.sahri)}</b></div><div><small>${t('ইশরাক','Ishraq')}</small><b>${hm(T.nafl[1][2])}</b></div><div><small>${t('ইফতার','Iftar')}</small><b>${hm(T.iftar)}</b></div></div>
+   <div class="card"><h3 class="pr-h"><span class="bar-l"></span>${t('ফরজ নামায','Fard prayers')}<select class="pr-caut" data-path="cfg.pr.caut" data-t="b2" aria-label="Precaution">${opt([['1',t('সতর্কতা সহ','With precaution')],['0',t('সতর্কতা ছাড়া','Without precaution')]],caut()?'1':'0')}</select></h3>
+    ${T.fard.map(f=>{const on=f[0]===curI;return `<div class="pr-row ${on?'on':''}"><i></i><b>${tr(PN[f[0]])}</b>${f[0]===3?`<button class="pr-inf" data-act="toast" data-v="${t('সূর্যাস্তের আগের প্রায় ১৫ মিনিট আসর পড়া মাকরুহ – এর আগেই পড়ে নিন।','The last ~15 minutes before sunset are disliked (makruh) for Asr – pray earlier.')}" aria-label="info">i</button>`:''}<span>${hm(f[1])} – ${hm(f[2])}</span>${on?`<em>${durTxt(f[2]-mm>0?f[2]-mm:f[2]+1440-mm)} ${t('বাকি','left')}</em>`:''}</div>`}).join('')}
+    <p class="t2 wrapt">${caut()?t('সতর্কতা সহ: শুরুতে মসজিদের মতো কয়েক মিনিট যোগ, শেষে ১ মিনিট আগে; ইশা ও সাহরি ফজরের ৫ মিনিট আগে শেষ।','With precaution: a few minutes added at the start as mosques do, ending 1 minute early; Isha and sehri end 5 minutes before Fajr.'):t('সতর্কতা ছাড়া: জ্যোতির্বিজ্ঞানের হিসাবে সঠিক সময়, এক ওয়াক্ত শেষ মানেই পরেরটা শুরু।','Without precaution: exact astronomical times; one prayer ends when the next begins.')}</p></div>
+   <div class="card"><h3 class="pr-h"><span class="bar-l" style="background:#1E88E5"></span>${t('নফল নামায','Nafl prayers')}</h3>
+    <div class="pr-scroll">${T.nafl.map(n=>`<div class="pr-nf ${inR(n[2],n[3])?'on':''}">${pic(n[1])}<b>${n[0]}</b><div class="pr-tl"><span>${hm(n[2])}</span><span>${hm(n[3])}</span></div><small>${n[4]}</small></div>`).join('')}</div></div>
+   <div class="card"><h3 class="pr-h" style="color:var(--bad)"><span class="bar-l" style="background:var(--bad)"></span>${t('নামাজের নিষিদ্ধ সময়','Forbidden times')}</h3>
+    <div class="pr-forb">${T.forb.map(f=>{const on=inR(f[2],f[3]);return `<div class="${on?'on':''}">${pic(f[1])}<div><b>${f[0]}</b><span>${hm(f[2])} – ${hm(f[3])}</span>${on?`<small>${t('এখন চলছে','Now')}</small>`:''}</div></div>`}).join('')}</div>
+    <p class="t2 wrapt">${t('এই সময়গুলোতে যেকোনো নামাজ (কাজা সহ) ও সিজদা-এ-তিলাওয়াত পড়া নিষেধ; শুধু ঐদিনের আসর সূর্যাস্তের আগে আদায় করা যায় (হানাফি)।','No prayer (including make-up) or prostration of recitation in these times; only that day’s Asr may be completed before sunset (Hanafi).')}</p></div>
+   <div class="card qb"><h3 class="pr-h"><span class="bar-l" style="background:var(--gold)"></span>${t('কিবলা কম্পাস','Qibla compass')}</h3>
+    <div class="qb-row"><div class="qb-dial" id="qdial">${qDial(q.b)}</div>
+     <div class="qb-info"><div><small>${t('কাবার দূরত্ব','Distance to Kaaba')}</small><b>${dg(num(Math.round(q.km)))} ${t('কি.মি.','km')}</b></div><div><small>${t('উত্তর থেকে কিবলার দিক','Qibla from north')}</small><b>${dg(Math.round(q.b))}°</b></div><div id="qst" class="qb-st">${t('কম্পাস বন্ধ','Compass off')}</div></div></div>
+    <button class="btn" data-act="qon" id="qbtn">${svg('compass')} ${t('কম্পাস চালু করুন','Start compass')}</button>
+    <p class="t2 wrapt">${t('ফোন সমতলভাবে ধরে আস্তে ঘোরান – কাবার চিহ্ন উপরের তীরের সাথে মিললে আপনি কিবলামুখী। লোহা/চুম্বক থেকে দূরে রাখুন; দরকার হলে ফোন ৮-এর মতো ঘুরিয়ে কম্পাস ক্যালিব্রেট করুন।','Hold the phone flat and turn slowly – when the Kaaba mark meets the top arrow you face the Qibla. Keep away from metal and magnets; wave the phone in a figure 8 to calibrate.')}</p></div>
+   <div class="card"><details><summary>${t('মসজিদের সাথে সময় মেলান (মিনিট +/−)','Match your mosque (± minutes)')}</summary><div class="fg" style="margin-top:8px">${PN.map((n,i)=>`<label class="f"><span>${tr(n)}</span><input class="in" data-path="cfg.pr.adj.${i}" data-t="n" inputmode="numeric" value="${esc(c.pr.adj[i])}"></label>`).join('')}<label class="f"><span>${t('হিজরি তারিখ সমন্বয় (দিন, সাধারণত ০)','Hijri date adjust (days, normally 0)')}</span><input class="in" data-path="cfg.pr.hadj" data-t="n" inputmode="numeric" value="${esc(c.pr.hadj||0)}"></label></div>
+    <p>${t('হিসাব: করাচি পদ্ধতি (ফজর-ইশা ১৮°), হানাফি আসর – বাংলাদেশে প্রচলিত। সমন্বয় শুধু “সতর্কতা সহ” মোডে প্রযোজ্য। হিজরি মাস নিজে থেকেই ঠিক হয়: প্রতি মাসের ২৯ তারিখ সূর্যাস্তে আপনার এলাকার আকাশে নতুন চাঁদ খালি চোখে দেখা যাওয়ার কথা কিনা (ইয়ালপ পদ্ধতি) হিসাব করে পরের মাস শুরু হয়; দিন বদলায় মাগরিবে।','Karachi method (18°), Hanafi Asr. Adjustments apply in “with precaution” mode. Hijri months set themselves: on the 29th at sunset the app checks whether the new crescent should be visible to the naked eye from your area (Yallop method); the day changes at Maghrib.')}</p></details></div>
+  </div>`}
+function qDial(b){let ticks='';for(let i=0;i<72;i++){const a=i*5,l=i%18===0?12:i%2===0?7:4;ticks+=`<line x1="100" y1="${8}" x2="100" y2="${8+l}" transform="rotate(${a} 100 100)" stroke="currentColor" stroke-opacity="${i%18===0?.9:.35}" stroke-width="${i%18===0?2:1}"/>`}
+  const L4=L()==='bn'?['উ','পূ','দ','প']:['N','E','S','W'];
+  return `<svg viewBox="0 0 200 200"><path d="M100 0l7 12h-14z" fill="var(--g1)"/><g id="qrot" style="transition:transform .25s linear"><circle cx="100" cy="100" r="92" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/>${ticks}
+   ${L4.map((s,i)=>`<text x="100" y="40" font-size="14" font-weight="700" text-anchor="middle" fill="${i===0?'var(--bad)':'currentColor'}" transform="rotate(${i*90} 100 100)">${s}</text>`).join('')}
+   <g transform="rotate(${b} 100 100)"><line x1="100" y1="100" x2="100" y2="30" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/><g transform="translate(100 24)"><rect x="-10" y="-10" width="20" height="20" rx="3" fill="#1B1B1B"/><rect x="-10" y="-5" width="20" height="3" fill="var(--gold)"/></g></g>
+   <circle cx="100" cy="100" r="6" fill="var(--g1)"/></g></svg>`}
+let QH=null,QV=0;
+function qOn(){const start=()=>{if(QH)return;QH=e=>{let h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null?360-e.alpha:null;if(h==null)return;
+    const r=$('#qrot'),st=$('#qst'),q=qibla(+S.cfg.pr.lat,+S.cfg.pr.lon);if(!r){qOff();return}r.style.transform=`rotate(${-h}deg)`;r.style.transformOrigin='100px 100px';
+    const d=Math.abs(((q.b-h+540)%360)-180);if(st){st.textContent=d<4?t('✓ আপনি কিবলামুখী','✓ You are facing the Qibla'):t('আরও ','Turn ')+dg(Math.round(d))+t('° ঘোরান','° more');st.classList.toggle('ok',d<4)}
+    if(d<4&&!QV){QV=1;try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}}else if(d>=8)QV=0};
+    window.addEventListener('ontouchstart' in window&&'ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation',QH,true);const b=$('#qbtn');if(b)b.style.display='none';
+    setTimeout(()=>{const st=$('#qst');if(st&&/বন্ধ|off/i.test(st.textContent))st.textContent=t('কম্পাস সেন্সর পাওয়া যায়নি – এই ফোনে বা ল্যাপটপে কাজ নাও করতে পারে','No compass sensor found on this device')},2500)};
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(p=>{if(p==='granted')start();else toast(t('অনুমতি দেওয়া হয়নি','Permission not given'))})}else start()}catch(e){toast(t('কম্পাস চালু করা গেল না','Could not start compass'))}}
+function qOff(){if(!QH)return;window.removeEventListener('deviceorientationabsolute',QH,true);window.removeEventListener('deviceorientation',QH,true);QH=null}
+function gpsLoc(){if(!navigator.geolocation){toast(t('এই ফোনে লোকেশন পাওয়া যাচ্ছে না','Location not available'));return}toast(t('লোকেশন খোঁজা হচ্ছে…','Finding location…'));
+  navigator.geolocation.getCurrentPosition(p=>{S.cfg.pr.lat=+p.coords.latitude.toFixed(4);S.cfg.pr.lon=+p.coords.longitude.toFixed(4);S.cfg.pr.city='gps';saveAll(true);touch();render();toast(t('বর্তমান লোকেশনে সময় দেখানো হচ্ছে','Using your current location'))},
+   ()=>toast(t('লোকেশনের অনুমতি পাওয়া যায়নি','Location permission denied')),{timeout:15000,maximumAge:6e5})}
+
+/* moon card: big moon, phase name, light %, month strip */
+function moonCard(){const m=moonAge(),hl=hijriLine(),h=hijriParts(hl.eve?addDays(TODAY,1):TODAY),HM=L()==='bn'?HMB:HME,toFull=(14.765-m.age+29.53)%29.53,toNew=29.53-m.age;
+  const DS=[1,4,8,11,15,19,22,26,29],ni=DS.reduce((b,x,i)=>Math.abs(x-h.d)<Math.abs(DS[b]-h.d)?i:b,0);DS[ni]=h.d;const strip=DS.map(d=>{const ph=(d+.4)/29.53,on=d===h.d;return `<div class="${on?'on':''}"><svg viewBox="0 0 24 24">${moonG(12,12,10,ph)}</svg><small>${dg(d)}</small></div>`}).join('');
+  return `<div class="card moonc"><div class="mc-top"><svg class="mc-big" viewBox="0 0 100 100">${moonG(50,50,40,m.ph,1)}</svg>
+   <div class="grow"><small>${t('আজকের চাঁদ','Tonight’s moon')}</small><b>${mphName(m.ph)}</b><div class="t2">${dg(h.d)} ${HM[h.m]} · ${t('আলোকিত ','lit ')}${dg(Math.round(m.ill*100))}%</div>
+    <div class="t2">${m.age<14.77?t('পূর্ণিমা ','Full moon in ')+dg(Math.round(toFull))+t(' দিন পর',' days'):t('নতুন চাঁদ প্রায় ','New moon in about ')+dg(Math.round(toNew))+t(' দিন পর',' days')}</div></div></div>
+   <div class="mc-strip">${strip}</div><div class="mc-lab"><span>${t('মাসের শুরু','Start')}</span><span>${t('মাঝামাঝি – পূর্ণিমা','Middle – full')}</span><span>${t('শেষ','End')}</span></div></div>`}
+
+/* ================= DEEN extras: salah tracker, Ramadan/fitra, qurbani, halal-investment checklist, riba-free loans ================= */
+function nextHijri(m,d,max){for(let i=0;i<(max||400);i++){const ds=addDays(TODAY,i),h=hijriParts(ds);if(h.m===m&&h.d===d)return ds}return ''}
+const SAL=()=>(S.cfg.salah=S.cfg.salah||{});
+function salahCard(){const s=SAL(),today=s[TODAY]||[0,0,0,0,0],names=[0,2,3,4,5].map(i=>tr(PN[i]));
+  let streak=0;for(let i=s[TODAY]&&s[TODAY].every(Boolean)?0:1;i<400;i++){const v=s[addDays(TODAY,-i)];if(v&&v.every(Boolean))streak++;else break}
+  const week=[...Array(7)].map((_,k)=>{const d=addDays(TODAY,k-6),v=s[d]||[],n=v.filter(Boolean).length;return `<div class="sw ${d===TODAY?'td':''}"><i style="--p:${n/5}"></i><small>${(L()==='bn'?WB:WE)[wday(d)].slice(0,L()==='bn'?2:2)}</small></div>`}).join('');
+  return `<div class="feat"><h3>${svg('moon')} ${t('আজকের নামাজ','Today’s prayers')}<span class="pill g">${dg(today.filter(Boolean).length)}/${dg(5)}</span></h3>
+   <div class="salr">${names.map((n,i)=>`<button class="${today[i]?'on':''}" data-act="sal" data-v="${i}"><i>${today[i]?'✓':''}</i>${n}</button>`).join('')}</div>
+   <div class="salw">${week}</div>
+   <p class="t2 wrapt">${streak?t('টানা ','')+dg(streak)+t(' দিন পাঁচ ওয়াক্ত পূর্ণ – মাশাআল্লাহ!',' days in a row with all five – mashaAllah!'):t('পড়া হলে ওয়াক্তে চাপ দিন। সাত দিনের বৃত্তে দেখবেন কতটা পূর্ণ হলো।','Tap each prayer once prayed. The circles show the last seven days.')}</p></div>`}
+function salToggle(i){const s=SAL(),v=(s[TODAY]||[0,0,0,0,0]).slice();v[i]=v[i]?0:1;s[TODAY]=v;
+  const cut=addDays(TODAY,-60);Object.keys(s).forEach(k=>{if(k<cut)delete s[k]});saveAll(true);render()}
+function ramadanCard(){const c=S.cfg,r=c.ram=c.ram||{},rs=nextHijri(8,1),ef=nextHijri(9,1),T=totals();
+  const days=rs?dayDiff(rs,TODAY):0,inR=hijriParts(TODAY).m===8,fam=+r.fam||0,rate=+r.rate||0,fitra=fam*rate;
+  return `<div class="feat"><h3>${svg('moon')} ${t('রমজান ও ফিতরা','Ramadan & fitra')}<span class="pill gd">${inR?t('রমজান চলছে','Ramadan now'):rs?dg(days)+t(' দিন বাকি',' days to go'):''}</span></h3>
+   <div class="note">${inR?t('ঈদুল ফিতর আনুমানিক ','Eid-ul-Fitr about ')+dL(ef):t('রমজান শুরু আনুমানিক ','Ramadan starts about ')+dL(rs)+t(' (চাঁদ দেখার ওপর নির্ভরশীল)',' (subject to moon sighting)')}. ${t('অনেকে রমজানে যাকাত দেন – যাকাত হিসাবটা আগে থেকে হালনাগাদ রাখুন।','Many pay zakat in Ramadan – keep the zakat calculator up to date.')}</div>
+   <div class="fg"><label class="f"><span>${t('ফিতরা দিতে হবে কতজনের','People to pay fitra for')}</span><input class="in" data-path="cfg.ram.fam" data-t="n" inputmode="numeric" value="${esc(r.fam||'')}" placeholder="3"></label>
+    <label class="f"><span>${t('জনপ্রতি হার (৳)','Rate per person (Tk)')}</span><input class="in" data-path="cfg.ram.rate" data-t="n" inputmode="decimal" value="${esc(r.rate||'')}" placeholder="${t('ইসলামিক ফাউন্ডেশনের ঘোষণা','Islamic Foundation rate')}"></label></div>
+   <div class="row"><div class="grow t1">${t('মোট ফিতরা','Total fitra')}</div><div class="amt">${fitra?tk(fitra):'–'}</div></div>
+   <p class="t2 wrapt">${t('ফিতরা ঈদের নামাজের আগে দিতে হয়; হার প্রতি বছর রমজানের আগে ইসলামিক ফাউন্ডেশন ঘোষণা করে। নিজের, স্ত্রীর অনুমতিতে তাঁর পক্ষে ও নাবালক সন্তানের পক্ষে আদায় করা হয়।','Fitra is paid before the Eid prayer; the Islamic Foundation announces the rate before each Ramadan. Paid for yourself and your minor children (and your wife, with her consent).')}</p></div>`}
+function qurbaniCard(){const q=S.cfg.qurb=S.cfg.qurb||{},ea=nextHijri(11,10),need=Math.max(0,(+q.amt||0)-(+q.saved||0)),mo=ea?Math.max(1,Math.ceil(dayDiff(ea,TODAY)/30)):0;
+  return `<div class="feat"><h3>${svg('star')} ${t('কুরবানির প্রস্তুতি','Qurbani plan')}${need&&mo?`<span class="pill gd">${t('মাসে ','')}${tk(Math.ceil(need/mo))}${t('',' / month')}</span>`:''}</h3>
+   <div class="note">${t('ঈদুল আজহা আনুমানিক ','Eid-ul-Azha about ')}${dL(ea)} · ${dg(dayDiff(ea,TODAY))}${t(' দিন বাকি',' days to go')}</div>
+   <div class="fg"><label class="f"><span>${t('আপনার অংশের খরচ (৳)','Your share / animal cost (Tk)')}</span><input class="in" data-path="cfg.qurb.amt" data-t="n" inputmode="decimal" value="${esc(q.amt||'')}" placeholder="0"></label>
+    <label class="f"><span>${t('এ পর্যন্ত আলাদা রাখা (৳)','Set aside so far (Tk)')}</span><input class="in" data-path="cfg.qurb.saved" data-t="n" inputmode="decimal" value="${esc(q.saved||'')}" placeholder="0"></label></div>
+   ${+q.amt?`<div class="hbar" style="height:12px"><i style="width:${Math.min(100,(+q.saved||0)/(+q.amt)*100)}%;background:var(--g3)"></i></div><p class="t2">${need?t('বাকি ','Remaining ')+tk(need)+' · '+dg(mo)+t(' মাসে ভাগ করে রাখলেই হবে।',' months to go.'):t('পুরো টাকা আলাদা রাখা হয়েছে – আলহামদুলিল্লাহ।','Fully set aside – alhamdulillah.')}</p>`:`<p class="t2 wrapt">${t('গরুতে ভাগে দিলে নিজের অংশের টাকা লিখুন – প্রতি মাসে কত রাখতে হবে দেখাবে।','For a shared cow, enter your share – it shows how much to set aside monthly.')}</p>`}</div>`}
+const HCHK=[['ক্রয়-বিক্রয় বা অংশীদারির লিখিত চুক্তি আছে, প্রত্যেকের টাকার অঙ্ক ও অংশ স্পষ্ট','Written agreement with each partner’s capital and share'],
+ ['লাভ ভাগ হবে শতাংশে (যেমন ৪০:৬০), নির্দিষ্ট টাকার অঙ্কে নয়','Profit shared by ratio (e.g. 40:60), not a fixed taka amount'],
+ ['লোকসান হলে মূলধনের অনুপাতে সবাই বহন করবে – কারো মূলধন “গ্যারান্টি” নয়','Losses shared by capital ratio – no one’s capital is guaranteed'],
+ ['জমি/দোকানের দলিল, নামজারি ও খাজনা যাচাই করা হয়েছে; বিক্রেতার পূর্ণ মালিকানা আছে','Deed, mutation and land tax checked; the seller fully owns it'],
+ ['টাকার উৎস হালাল এবং বিনিয়োগের খাত (ভাড়াটিয়া/ব্যবসা) হালাল','Money and the use (tenant/business) are halal'],
+ ['সুদি ঋণ নিয়ে কেনা হচ্ছে না; কিস্তিতে কিনলে দাম আগে নির্দিষ্ট','No interest loan; if on instalments, price fixed upfront'],
+ ['কেউ বের হতে চাইলে বা মারা গেলে অংশ কীভাবে হস্তান্তর হবে লেখা আছে','Exit and inheritance of shares written down'],
+ ['ভাড়া থেকে আয় হলে বছরে যাকাতের হিসাবে আয় জমা টাকা ধরা হবে','Saved rental income counted for zakat each year']];
+function halalInvCard(){const h=S.cfg.hchk=S.cfg.hchk||{},done=HCHK.filter((_,i)=>h[i]).length;
+  return `<div class="feat"><h3>${svg('shield')} ${t('যৌথ বিনিয়োগ / জমি কেনার শরিয়াহ চেকলিস্ট','Shariah checklist: joint investment / land')}<span class="pill ${done===HCHK.length?'g':'gd'}">${dg(done)}/${dg(HCHK.length)}</span></h3>
+   <p class="t2 wrapt">${t('জমি, দোকান বা কয়েকজন মিলে বিনিয়োগের আগে মিলিয়ে নিন (মুশারাকা নীতি)।','Tick these before buying land, a shop or investing with partners (musharakah principles).')}</p>
+   ${HCHK.map((x,i)=>`<label class="ck hk"><input type="checkbox" data-path="cfg.hchk.${i}" data-t="b" ${h[i]?'checked':''}>${tr(x)}</label>`).join('')}
+   <p class="t2 wrapt">${t('সাধারণ নির্দেশনা – চুক্তির আগে আলেম ও আইনজীবীর পরামর্শ নিন।','General guidance – consult a scholar and a lawyer before signing.')}</p></div>`}
+function ribaCard(){const L2=S.cfg.loans.filter(l=>l.k!=='lent'&&(+l.chg||0)>0&&outst(l)>0&&loanSched(l).length);if(!L2.length)return'';
+  const rows=L2.map(l=>{const sc=loanSched(l),c=loanPaidCount(l),n=sc.length,thisPaid=isSal(l)&&c>0&&payday(curL())<=TODAY,ix=Math.min(n-1,thisPaid?c-1:c),row=sc[ix];
+    const paid=sc.slice(0,c).reduce((x,r)=>x+r.it,0),left=sc.slice(c).reduce((x,r)=>x+r.it,0),mx=Math.max(...sc.map(r=>r.it));
+    const first=loanFirst(l),last=first?addM(first,n-1):'';
+    const bars=sc.map((r,k)=>`<i style="height:${Math.max(4,r.it/mx*100)}%;background:${k<c?'var(--warn)':k===ix?'var(--bad)':'var(--line)'}"></i>`).join('');
+    return{l,row,ix,n,c,paid,left,last,bars,thisPaid}}),sumL=rows.reduce((s,x)=>s+x.left,0),sumM=rows.reduce((s,x)=>s+x.row.it,0);
+  return `<div class="feat"><h3 class="pr-h">${svg('loan')} ${t('সার্ভিস চার্জ থেকে মুক্তি','Getting free of service charges')}</h3>
+   <div class="rb-top"><div><small>${t('এ মাসে সার্ভিস চার্জ','Service charge this month')}</small><b>${tk(Math.round(sumM))}</b></div><div><small>${t('সামনে আরও দিতে হবে','Still to pay')}</small><b class="bad">${tk(Math.round(sumL))}</b></div></div>
+   ${rows.map(x=>`<div class="rb"><div class="t1">${esc(x.l.n)}</div>
+    <div class="t2">${t('এ মাসের কিস্তি ','This month’s installment ')}${tk(Math.round(x.row.emi))} = ${t('মূলধন ','principal ')}${tk(Math.round(x.row.pr))} + ${t('চার্জ ','charge ')}<b class="bad">${tk(Math.round(x.row.it))}</b>${x.thisPaid?t(' (কাটা হয়েছে)',' (deducted)'):t(' (এ মাসে কাটবে)',' (due this month)')}</div>
+    <div class="rb-bars">${x.bars}</div><div class="rb-lab"><span>${t('কিস্তি ১','Inst. 1')}</span><span>${dg(x.ix+1)}/${dg(x.n)}</span><span>${x.last?mName(x.last):''}</span></div>
+    <div class="rb-g"><div><small>${t('এ পর্যন্ত চার্জ দেওয়া','Charge paid so far')}</small><b>${tk(Math.round(x.paid))}</b></div><div><small>${t('বাকি কিস্তি','Installments left')}</small><b>${dg(x.n-x.c)}</b></div><div><small>${t('আগামী ১২ মাসে চার্জ','Charge next 12 months')}</small><b>${tk(Math.round(loanSched(x.l).slice(x.c,x.c+12).reduce((a,r)=>a+r.it,0)))}</b></div></div></div>`).join('')}
+   <p class="t2 wrapt">${t('প্রতি মাসের কিস্তি থেকে নিজে হিসাব হয় – মাস যত যায়, মূলধন কমে বলে চার্জও কমে (বারের উচ্চতা)। আগাম মূলধন শোধ করলে (প্রতিষ্ঠান অনুমতি দিলে) সামনের চার্জ কমে যায়। অফিস লোনের সার্ভিস চার্জ শরিয়াহর দৃষ্টিতে কী – আলেমের কাছে জেনে নিন।','Worked out from each month’s installment – as the principal falls, so does the charge (bar height). Prepaying principal (if allowed) cuts future charges. Ask a scholar how your office loan’s service charge is viewed in Shariah.')}</p></div>`}
+
+/* ================= Automatic Hijri months from crescent visibility =================
+   Low-precision Sun & Moon (Schlyter/Meeus), conjunctions found numerically, and the Yallop (1997) q-test
+   at local sunset (Bangladesh, UTC+6). Month starts the day after the first evening the crescent is visible. */
+const HV=(()=>{const R=Math.PI/180,nr=x=>((x%360)+360)%360,sd=x=>Math.sin(x*R),cd=x=>Math.cos(x*R);
+  function pos(jd){const d=jd-2451543.5,ecl=23.4393-3.563e-7*d;
+    const ws=282.9404+4.70935e-5*d,es=0.016709-1.151e-9*d,Ms=nr(356.047+0.9856002585*d);
+    let E=Ms+es/R*sd(Ms)*(1+es*cd(Ms));const sx=cd(E)-es,sy=Math.sqrt(1-es*es)*sd(E),slon=nr(Math.atan2(sy,sx)/R+ws);
+    const N=nr(125.1228-0.0529538083*d),i=5.1454,w=nr(318.0634+0.1643573223*d),a=60.2666,e=0.0549,M=nr(115.3654+13.0649929509*d);
+    E=M+e/R*sd(M)*(1+e*cd(M));for(let k=0;k<5;k++)E=E-(E-e/R*sd(E)-M)/(1-e*cd(E));
+    const xv=a*(cd(E)-e),yv=a*Math.sqrt(1-e*e)*sd(E),v=Math.atan2(yv,xv)/R;let r=Math.hypot(xv,yv);
+    const xh=r*(cd(N)*cd(v+w)-sd(N)*sd(v+w)*cd(i)),yh=r*(sd(N)*cd(v+w)+cd(N)*sd(v+w)*cd(i)),zh=r*sd(v+w)*sd(i);
+    let lon=Math.atan2(yh,xh)/R,lat=Math.atan2(zh,Math.hypot(xh,yh))/R;
+    const Ls=nr(ws+Ms),Lm=nr(N+w+M),D=Lm-Ls,F=Lm-N;
+    lon+=-1.274*sd(M-2*D)+0.658*sd(2*D)-0.186*sd(Ms)-0.059*sd(2*M-2*D)-0.057*sd(M-2*D+Ms)+0.053*sd(M+2*D)+0.046*sd(2*D-Ms)+0.041*sd(M-Ms)-0.035*sd(D)-0.031*sd(M+Ms)-0.015*sd(2*F-2*D)+0.011*sd(M-4*D);
+    lat+=-0.173*sd(F-2*D)-0.055*sd(M-F-2*D)-0.046*sd(M+F-2*D)+0.033*sd(F+2*D)+0.017*sd(2*M+F);
+    r+=-0.58*cd(M-2*D)-0.46*cd(2*D);
+    const eq=(l,b)=>{const x=cd(l)*cd(b),y=sd(l)*cd(b),z=sd(b),ye=y*cd(ecl)-z*sd(ecl),ze=y*sd(ecl)+z*cd(ecl);return[nr(Math.atan2(ye,x)/R),Math.asin(ze)/R]};
+    return{sun:eq(slon,0),moon:eq(nr(lon),lat),slon,mlon:nr(lon),mlat:lat,r}}
+  const gmst=jd=>nr(280.46061837+360.98564736629*(jd-2451545));
+  const alt=(ra,dec,jd,la,lo)=>{const H=gmst(jd)+lo-ra;return Math.asin(sd(la)*sd(dec)+cd(la)*cd(dec)*cd(H))/R};
+  const sep=(a,b)=>Math.acos(Math.max(-1,Math.min(1,sd(a[1])*sd(b[1])+cd(a[1])*cd(b[1])*cd(a[0]-b[0]))))/R;
+  const jdOf=ds=>Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10))/864e5+2440587.5;
+  const dsOf=jd=>new Date((jd-2440587.5)*864e5).toISOString().slice(0,10);
+  const elong=jd=>{const p=pos(jd);return((p.mlon-p.slon)%360+540)%360-180};
+  function conjAfter(jd){let a=jd,fa=elong(a);for(let k=0;k<80;k++){const b=a+0.5,fb=elong(b);if(fa<0&&fb>=0&&fb-fa<90){let lo=a,hi=b;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(elong(m)<0)lo=m;else hi=m}return(lo+hi)/2}a=b;fa=fb}return null}
+  function sunset(ds,la,lo){const base=jdOf(ds)-6/24;let lo2=base+(15.5)/24,hi=base+19.5/24;const f=j=>{const p=pos(j);return alt(p.sun[0],p.sun[1],j,la,lo)+0.833};
+    for(let j=0;j<40;j++){const m=(lo2+hi)/2;if(f(m)>0)lo2=m;else hi=m}return(lo2+hi)/2}
+  /* Yallop q at the evening of local date ds; >= threshold => crescent visible to the naked eye */
+  function qval(ds,conj,la,lo){const Ts=sunset(ds,la,lo);if(Ts<=conj)return -9;
+    const mAltT=j=>{const p=pos(j),hp=Math.asin(1/p.r)/R,g=alt(p.moon[0],p.moon[1],j,la,lo);return g-hp*cd(g)};
+    let Tm=null;for(let k=0;k<=120;k++){const j=Ts+k*2/1440;if(mAltT(j)<-0.83){Tm=j;break}}if(Tm===null)Tm=Ts+4/24;if(Tm<=Ts)return -9;
+    const Tb=Ts+4/9*(Tm-Ts),p=pos(Tb),hp=Math.asin(1/p.r)/R*60;
+    const arcv=alt(p.moon[0],p.moon[1],Tb,la,lo)-alt(p.sun[0],p.sun[1],Tb,la,lo),arcl=sep(p.moon,p.sun),W=0.27245*hp*(1+sd(alt(p.moon[0],p.moon[1],Tb,la,lo))*sd(hp/60))*(1-cd(arcl));
+    return(arcv-(11.8371-6.3226*W+0.7319*W*W-0.1018*W*W*W))/10}
+  const QMIN=-0.014; /* Yallop class B: visible to the naked eye in good conditions */
+  let CACHE=null;
+  function build(la,lo){const key=la.toFixed(2)+','+lo.toFixed(2);if(CACHE&&CACHE.key===key)return CACHE;
+    const starts=[];let c=conjAfter(jdOf('2023-12-01'));
+    while(c&&c<jdOf('2032-12-31')){const cd0=dsOf(c+6/24);let st=null;
+      for(let k=0;k<3&&!st;k++){const ev=dsOf(jdOf(cd0)+k);if(qval(ev,c,la,lo)>=QMIN)st=dsOf(jdOf(ev)+1)}
+      if(!st)st=dsOf(jdOf(cd0)+3);starts.push(st);c=conjAfter(c+20)}
+    for(let i=1;i<starts.length;i++){const len=jdOf(starts[i])-jdOf(starts[i-1]);if(len>30)starts[i]=dsOf(jdOf(starts[i-1])+30);else if(len<29)starts[i]=dsOf(jdOf(starts[i-1])+29)}
+    /* anchor: 1 Rajab 1448 = 11 Dec 2026 (matches Bangladesh) */
+    let ai=0,best=1e9;starts.forEach((s,i)=>{const dd=Math.abs(jdOf(s)-jdOf('2026-12-11'));if(dd<best){best=dd;ai=i}});
+    const months=starts.map((s,i)=>{const n=(1448*12+6)+(i-ai);return{s,y:Math.floor(n/12),m:((n%12)+12)%12}});
+    CACHE={key,months};return CACHE}
+  function parts(ds,la,lo){const T=build(la,lo).months;if(!T.length||ds<T[0].s||ds>=T[T.length-1].s)return null;
+    let lo2=0,hi=T.length-1;while(lo2<hi){const m=(lo2+hi+1)>>1;if(T[m].s<=ds)lo2=m;else hi=m-1}
+    const x=T[lo2];return{d:jdOf(ds)-jdOf(x.s)+1,m:x.m,y:x.y,len:jdOf(T[lo2+1].s)-jdOf(x.s)}}
+  return{parts,build,qval,conjAfter,jdOf,dsOf}})();
 
 }
 </script>
