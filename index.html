@@ -1894,10 +1894,10 @@ function nextOcc(e,from){from=from||TODAY;if(e.y==='y'||e.y===true){const y=+fro
 function gcalLink(e){const d=nextOcc(e),d2=addDays(d,1),q=new URLSearchParams({action:'TEMPLATE',text:e.t,dates:d.replace(/-/g,'')+'/'+d2.replace(/-/g,''),details:'Pocket Diary'+(e.n?' – '+e.n:'')});if(e.y==='y'||e.y===true)q.set('recur','RRULE:FREQ=YEARLY');if(e.y==='m')q.set('recur','RRULE:FREQ=MONTHLY');return 'https://calendar.google.com/calendar/render?'+q}
 function openCal(ym,sel){S.ui.cal={ym:ym||TODAY.slice(0,7),sel:sel||TODAY,v:(S.ui.cal&&S.ui.cal.v)||'m'};openPage('cal')}
 function vCal(){
-  const C=S.ui.cal=S.ui.cal||{ym:TODAY.slice(0,7),sel:TODAY,v:'m'},[y,m]=C.ym.split('-').map(Number),first=C.ym+'-01',n=dim(y,m),lead=(wday(first)+1)%7,cells=[];
+  const C=S.ui.cal=S.ui.cal||{ym:TODAY.slice(0,7),sel:TODAY,v:'m'},[y,m]=C.ym.split('-').map(Number),first=C.ym+'-01',n=dim(y,m),lead=wday(first),cells=[];
   for(let i=lead;i>0;i--)cells.push(addDays(first,-i));for(let i=0;i<n;i++)cells.push(addDays(first,i));while(cells.length%7)cells.push(addDays(cells[cells.length-1],1));
   const HM=L()==='bn'?HMB:HME,h1=hijriParts(first),h2=hijriParts(addDays(first,n-1)),sh=calShow();
-  const WD=L()==='bn'?['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র']:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+  const WD=L()==='bn'?['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const top=`<div class="sub"><div class="bar"><button class="back" data-act="pback" aria-label="Back">${svg('back',2.4)}</button><div class="hi"><div class="ttl">${MN(m-1)} ${dg(y)}</div><small>${HM[h1.m]}${h1.m!==h2.m?' – '+HM[h2.m]:''} ${dg(h2.y)}</small></div>
     <button class="tb" data-act="calm" data-v="-1" aria-label="Previous month">‹</button><button class="tb cal-today" data-act="caltoday">${t('আজ','Today')}</button><button class="tb" data-act="calm" data-v="1" aria-label="Next month">›</button></div></div>`;
   const seg=`<div class="cal-seg"><button class="${C.v==='m'?'on':''}" data-act="calv" data-v="m">${t('মাস','Month')}</button><button class="${C.v==='l'?'on':''}" data-act="calv" data-v="l">${t('তালিকা','Schedule')}</button></div>
@@ -1905,8 +1905,8 @@ function vCal(){
   let body;
   if(C.v==='m'){
     const sel=C.sel,hs=hijriParts(sel),it=dayItems(sel);
-    body=`<div class="card cal-card"><div class="calg">${WD.map((w,i)=>`<div class="wd ${i===6?'fr':''}">${w}</div>`).join('')}
-     ${cells.map(d=>{const its=dayItems(d),hp=hijriParts(d),hol=its.some(x=>x.hol);return `<button class="${d.slice(0,7)!==C.ym?'om':''} ${d===TODAY?'td':''} ${d===sel?'on':''} ${wday(d)===5||hol?'fr':''}" data-act="cald" data-v="${d}"><span class="dn"><b>${dg(+d.slice(8))}</b><small>${hp.d===1?HM[hp.m].split(' ')[0]:dg(hp.d)}</small></span>${its.slice(0,2).map(x=>`<em style="background:${x.c}">${esc(x.t)}</em>`).join('')}${its.length>2?`<em class="more">+${dg(its.length-2)}</em>`:''}</button>`}).join('')}</div></div>
+    body=`<div class="card cal-card"><div class="calg">${WD.map((w,i)=>`<div class="wd ${i>=5?'fr':''}">${w}</div>`).join('')}
+     ${cells.map(d=>{const its=dayItems(d),hp=hijriParts(d),hol=its.some(x=>x.hol);return `<button class="${d.slice(0,7)!==C.ym?'om':''} ${d===TODAY?'td':''} ${d===sel?'on':''} ${wday(d)>=5||hol?'fr':''}" data-act="cald" data-v="${d}"><span class="dn"><b>${dg(+d.slice(8))}</b><small>${hp.d===1?HM[hp.m].split(' ')[0]:dg(hp.d)}</small></span>${its.slice(0,2).map(x=>`<em style="background:${x.c}">${esc(x.t)}</em>`).join('')}${its.length>2?`<em class="more">+${dg(its.length-2)}</em>`:''}</button>`}).join('')}</div></div>
      <div class="card cal-day"><div class="cal-dh"><div class="cal-dd"><small>${(L()==='bn'?WB:WE)[wday(sel)].slice(0,L()==='bn'?99:3)}</small><b>${dg(+sel.slice(8))}</b></div><div class="grow"><div class="t1">${dL(sel)}</div><div class="t2">${dg(hs.d)} ${HM[hs.m]} ${dg(hs.y)}</div></div></div>
       ${it.length?it.map(evRow).join(''):`<div class="empty">${t('এই দিনে কিছু নেই। নিচের + চেপে যোগ করুন।','Nothing on this day. Tap + to add.')}</div>`}</div>`}
   else{
